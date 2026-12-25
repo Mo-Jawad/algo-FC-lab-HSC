@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-bangla: "Anek Bangla", system-ui, sans-serif;
+  --font-display: "Noto Serif Bengali", "Anek Bangla", serif;
+  --font-mono: "JetBrains Mono", "Anek Bangla", monospace;
+}
+
+/* ============================================================
+   High-Contrast Dual-Theme Semantic Tokens (Light & Dark Mode)
+   Strictly balanced neutral slate palette + crisp accents
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* Canvas & Surfaces */
+  --bg-canvas: #F3F5F7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAEFF4;
+  --bg-hover: #E2E8F0;
+  --border-color: #CBD5E1;
+  --border-strong: #94A3B8;
+
+  /* Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  /* Accents (WCAG AA+ contrast) */
+  --accent-primary: #0F766E;       /* Deep Teal */
+  --accent-primary-hover: #115E59;
+  --accent-primary-soft: #CCFBF1;
+  --accent-primary-text: #0F5A54;
+  --accent-primary-fg: #FFFFFF;
+
+  --accent-active: #B45309;        /* Rich Amber */
+  --accent-active-soft: #FEF3C7;
+  --accent-active-border: #D97706;
+  --accent-active-text: #78350F;
+
+  --accent-no: #BE123C;            /* High-contrast Crimson/Rose */
+  --accent-no-soft: #FFE4E6;
+  --accent-no-border: #E11D48;
+  --accent-no-text: #881337;
+
+  /* Blueprint Grid & Flowchart SVG Tokens */
+  --grid-dot: rgba(15, 23, 42, 0.12);
+  --fc-shape-fill: #FFFFFF;
+  --fc-shape-stroke: #334155;
+  --fc-oval-stroke: #0F766E;
+  --fc-diamond-stroke: #B45309;
+  --fc-text: #0F172A;
+  --fc-edge: #64748B;
+  --fc-edge-yes: #0F766E;
+  --fc-edge-no: #BE123C;
+  --fc-active-fill: #FEF3C7;
+  --fc-active-stroke: #B45309;
+  --fc-active-glow: rgba(217, 119, 6, 0.28);
+  --fc-visited-fill: #ECFDF5;
+  --fc-visited-stroke: #0F766E;
+
+  /* Scrollbar */
+  --scroll-track: #E2E8F0;
+  --scroll-thumb: #94A3B8;
+  --scroll-thumb-hover: #64748B;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Canvas & Surfaces (deep high-contrast slate) */
+  --bg-canvas: #0B1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1E293B;
+  --bg-hover: #283548;
+  --border-color: #334155;
+  --border-strong: #475569;
+
+  /* Typography (crisp readable light ink) */
+  --text-primary: #F8FAFC;
+  --text-secondary: #E2E8F0;
+  --text-muted: #CBD5E1;
+
+  /* Accents (luminous & high-contrast on dark) */
+  --accent-primary: #14B8A6;       /* Crisp Teal */
+  --accent-primary-hover: #2DD4BF;
+  --accent-primary-soft: rgba(20, 184, 166, 0.18);
+  --accent-primary-text: #5EEAD4;
+  --accent-primary-fg: #042F2E;
+
+  --accent-active: #FBBF24;        /* Bright Amber */
+  --accent-active-soft: rgba(251, 191, 36, 0.16);
+  --accent-active-border: #F59E0B;
+  --accent-active-text: #FDE68A;
+
+  --accent-no: #FB7185;            /* Crisp Rose */
+  --accent-no-soft: rgba(251, 113, 133, 0.18);
+  --accent-no-border: #F43F5E;
+  --accent-no-text: #FECDD3;
+
+  /* Blueprint Grid & Flowchart SVG Tokens */
+  --grid-dot: rgba(226, 232, 240, 0.11);
+  --fc-shape-fill: #1E293B;
+  --fc-shape-stroke: #CBD5E1;
+  --fc-oval-stroke: #2DD4BF;
+  --fc-diamond-stroke: #FBBF24;
+  --fc-text: #F8FAFC;
+  --fc-edge: #94A3B8;
+  --fc-edge-yes: #2DD4BF;
+  --fc-edge-no: #FB7185;
+  --fc-active-fill: #3B2F13;
+  --fc-active-stroke: #FBBF24;
+  --fc-active-glow: rgba(251, 191, 36, 0.35);
+  --fc-visited-fill: #102A2B;
+  --fc-visited-stroke: #2DD4BF;
+
+  /* Scrollbar */
+  --scroll-track: #0F172A;
+  --scroll-thumb: #475569;
+  --scroll-thumb-hover: #64748B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-bangla);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-bangla);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.code-font {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint dot-grid background for flowchart canvas */
+.blueprint-grid {
+  background-color: var(--bg-subtle);
+  background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Fluid Bangla typography scale tuned for 320px mobile → desktop */
+.fluid-h1 {
+  font-size: clamp(1.125rem, 4.3vw, 1.9rem);
+  line-height: 1.32;
+}
+
+.fluid-h2 {
+  font-size: clamp(0.98rem, 3.3vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.fluid-h3 {
+  font-size: clamp(0.9rem, 2.7vw, 1.06rem);
+  line-height: 1.42;
+}
+
+.fluid-h4 {
+  font-size: clamp(0.875rem, 2.4vw, 1rem);
+  line-height: 1.45;
+}
+
+.fluid-subtitle {
+  font-size: clamp(0.76rem, 2.3vw, 0.95rem);
+  line-height: 1.55;
+}
+
+.fluid-body {
+  font-size: clamp(0.8rem, 2.15vw, 0.96rem);
+  line-height: 1.66;
+}
+
+.fluid-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.7rem, 1.95vw, 0.82rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile scroll-snap problem navigation */
+.problem-nav-wrap {
+  position: relative;
+}
+
+.problem-nav-scroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+  padding-right: 1.5rem;
+}
+
+.problem-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.problem-tab {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 767px) {
+  .problem-nav-wrap::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0.25rem;
+    width: 28px;
+    background: linear-gradient(to left, var(--bg-surface), transparent);
+  }
+}
+
+/* SVG Flowchart smooth transitions & active path animation */
+.fc-shape,
+.fc-edge,
+.fc-label {
+  transition: fill 200ms ease, stroke 200ms ease, stroke-width 200ms ease, opacity 200ms ease;
+}
+
+.fc-label {
+  font-family: var(--font-bangla);
+}
+
+.fc-label-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.fc-edge-animated {
+  stroke-dasharray: 6 6;
+  animation: flowDash 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-edge-animated {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Scrollbar synced to theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
