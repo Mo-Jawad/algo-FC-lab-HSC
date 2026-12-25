@@ -64,6 +64,24 @@
   --scroll-track: #E2E8F0;
   --scroll-thumb: #94A3B8;
   --scroll-thumb-hover: #64748B;
+
+  /* C Code Viewer & Syntax Highlighting (Light - WCAG AA+ on #F8FAFC / #FFFFFF) */
+  --code-bg: #F8FAFC;
+  --code-header-bg: #EFF3F8;
+  --code-gutter-text: #64748B;
+  --code-active-bg: #FEF3C7;
+  --code-active-border: #D97706;
+  --code-hover-bg: #EDF2F7;
+  --syn-plain: #0F172A;
+  --syn-preprocessor: #9333EA;   /* Vivid purple */
+  --syn-keyword: #1D4ED8;        /* Deep royal blue */
+  --syn-type: #4338CA;           /* Deep indigo */
+  --syn-fn: #0F766E;             /* Deep teal */
+  --syn-string: #15803D;         /* Forest green */
+  --syn-escape: #B45309;         /* Rich amber */
+  --syn-number: #C2410C;         /* Burnt orange */
+  --syn-op: #334155;             /* Slate ink */
+  --syn-punct: #475569;          /* Muted slate */
 }
 
 .dark {
@@ -119,6 +137,24 @@
   --scroll-track: #0F172A;
   --scroll-thumb: #475569;
   --scroll-thumb-hover: #64748B;
+
+  /* C Code Viewer & Syntax Highlighting (Dark - high contrast on #0D1526) */
+  --code-bg: #0D1526;
+  --code-header-bg: #162033;
+  --code-gutter-text: #94A3B8;
+  --code-active-bg: rgba(251, 191, 36, 0.22);
+  --code-active-border: #FBBF24;
+  --code-hover-bg: rgba(148, 163, 184, 0.12);
+  --syn-plain: #F8FAFC;
+  --syn-preprocessor: #D8B4FE;   /* Crisp lavender */
+  --syn-keyword: #93C5FD;        /* Sky blue */
+  --syn-type: #A5B4FC;           /* Periwinkle indigo */
+  --syn-fn: #5EEAD4;             /* Bright teal */
+  --syn-string: #86EFAC;         /* Crisp emerald */
+  --syn-escape: #FDE68A;         /* Warm gold */
+  --syn-number: #FDBA74;         /* Bright apricot */
+  --syn-op: #E2E8F0;             /* Light slate */
+  --syn-punct: #CBD5E1;          /* Soft silver */
 }
 
 @layer base {

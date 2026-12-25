@@ -67,3 +67,38 @@ export interface TraceRow {
   cells: string[];
   note: string;
 }
+
+export type RouteMode = 'lab' | 'c-program';
+
+export type CLineCategory =
+  | 'হেডার'
+  | 'ফাংশন'
+  | 'ব্লক'
+  | 'ভেরিয়েবল'
+  | 'ইনপুট/আউটপুট'
+  | 'শর্ত'
+  | 'লুপ'
+  | 'হিসাব'
+  | 'সমাপ্তি';
+
+export interface CProgramLine {
+  code: string;
+  title?: string;
+  category?: CLineCategory;
+  explanation?: string;
+  tip?: string;
+}
+
+export interface CSampleIO {
+  label: string;
+  input: string;
+  output: string;
+  note?: string;
+}
+
+export interface CProgramConfig {
+  filename: string;
+  overview: string;
+  lines: CProgramLine[];
+  samples: CSampleIO[];
+}
