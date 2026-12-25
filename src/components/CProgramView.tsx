@@ -101,10 +101,15 @@ export function CProgramView({ problemKey, program }: CProgramViewProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [goPrevLine, goNextLine]);
 
-  // Scroll only INSIDE the code container so the main page never jumps
+  // On desktop only, keep active line visible INSIDE the code container.
+  // On mobile (<1024px), highlight the line only without any auto-scroll.
   useEffect(() => {
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
+      return;
+    }
+
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches) {
       return;
     }
 
@@ -207,7 +212,7 @@ export function CProgramView({ problemKey, program }: CProgramViewProps) {
           {/* Code Lines Scroll Container */}
           <div
             ref={codeContainerRef}
-            className="no-scrollbar max-h-[460px] overflow-x-auto overflow-y-auto bg-[var(--code-bg)] py-2.5 overscroll-contain touch-pan-x touch-pan-y lg:max-h-[560px]"
+            className="relative no-scrollbar max-h-[460px] overflow-x-auto overflow-y-auto bg-[var(--code-bg)] py-2.5 overscroll-contain touch-pan-x touch-pan-y lg:max-h-[560px]"
             role="region"
             aria-label="C প্রোগ্রাম কোড প্যানেল"
           >
