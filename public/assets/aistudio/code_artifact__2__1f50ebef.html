@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অ্যালগরিদম ও ফ্লোচার্ট ল্যাব — বাংলা ইন্টারেক্টিভ পাঠ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stoneBg: '#F6F5F2',
+            paper: '#FFFFFF',
+            borderSubtle: '#E2DFD7',
+            charcoal: '#1F2421',
+            slateMuted: '#5B635E',
+            sage: '#3A6B63',
+            sageSoft: '#EAF0EE',
+            amberMute: '#B5894C',
+            amberSoft: '#F6EFE4',
+            terra: '#9C5A4A',
+            terraSoft: '#F6ECE9'
+          },
+          fontFamily: {
+            bangla: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #F6F5F2;
+      --surface: #FFFFFF;
+      --border: #E2DFD7;
+      --text: #1F2421;
+      --muted: #5B635E;
+      --sage: #3A6B63;
+      --amber: #B5894C;
+      --terra: #9C5A4A;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    html,
+    main,
+    section {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .code-font {
+      font-family: 'JetBrains Mono', 'Noto Sans Bengali', monospace;
+      overflow-wrap: anywhere;
+    }
+
+    /* Fluid Bangla typography & accessible focus rings */
+    .fluid-h1 {
+      font-size: clamp(1.375rem, 3.6vw, 1.95rem);
+      line-height: 1.3;
+    }
+
+    .fluid-subtitle {
+      font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+      line-height: 1.65;
+    }
+
+    .fluid-body {
+      font-size: clamp(0.875rem, 1.8vw, 0.975rem);
+      line-height: 1.72;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+
+    /* Scroll-snap mobile problem strip with subtle edge fade */
+    .problem-nav-wrap {
+      position: relative;
+    }
+
+    .problem-nav-scroll {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .problem-nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .problem-tab {
+      scroll-snap-align: start;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 767px) {
+      .problem-nav-wrap::after {
+        content: '';
+        position: pointer-events;
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 1px;
+        width: 28px;
+        background: linear-gradient(to left, #FFFFFF, rgba(255, 255, 255, 0));
+      }
+    }
+
+    /* Smooth SVG transitions for calm academic feedback */
+    .fc-shape,
+    .fc-edge,
+    .fc-label {
+      transition: fill 220ms ease, stroke 220ms ease, opacity 220ms ease, stroke-width 220ms ease;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFECE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9C4B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A9A395;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-stoneBg text-charcoal selection:bg-sageSoft selection:text-sage">
+
+  <!-- Top Academic Header -->
+  <header class="border-b border-borderSubtle bg-paper pt-[env(safe-area-inset-top)]">
+    <div class="mx-auto max-w-7xl px-3.5 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl min-w-0">
+          <div class="mb-2 inline-flex flex-wrap items-center gap-2 rounded-full border border-borderSubtle bg-stoneBg px-3 py-1 text-xs font-medium text-slateMuted">
+            <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>
+            ICT / কম্পিউটার মৌলিক পাঠ • বাংলায় ধাপে ধাপে অনুশীলন
+          </div>
+          <h1 class="fluid-h1 font-bold tracking-tight text-charcoal">
+            অ্যালগরিদম ও ফ্লোচার্ট ল্যাব
+          </h1>
+          <p class="fluid-subtitle mt-1.5 font-medium text-sage">
+            মুখস্থ নয়, যুক্তিতে বুঝুন — ধাপে ধাপে অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই-রান ল্যাব।
+            <span class="mt-1 inline-block text-xs font-normal text-slateMuted sm:ml-2 sm:mt-0">
+              • Builder: <strong class="font-bold text-charcoal">Md Jaoyad</strong>
+            </span>
+          </p>
+        </div>
+
+        <!-- Compact Flowchart Symbol Legend -->
+        <div class="grid grid-cols-2 gap-1.5 rounded-xl border border-borderSubtle bg-stoneBg p-2.5 sm:grid-cols-4 sm:gap-2 sm:p-3 lg:w-auto">
+          <div class="flex items-center gap-2 px-1.5 py-1">
+            <svg width="26" height="18" viewBox="0 0 28 18" class="shrink-0" aria-hidden="true">
+              <rect x="1.5" y="2" width="25" height="14" rx="7" fill="#FFFFFF" stroke="#3A6B63" stroke-width="1.6" />
+            </svg>
+            <span class="text-xs font-medium text-charcoal">শুরু/শেষ</span>
+          </div>
+          <div class="flex items-center gap-2 px-1.5 py-1">
+            <svg width="26" height="18" viewBox="0 0 28 18" class="shrink-0" aria-hidden="true">
+              <polygon points="6,2 26,2 22,16 2,16" fill="#FFFFFF" stroke="#5B635E" stroke-width="1.6" />
+            </svg>
+            <span class="text-xs font-medium text-charcoal">ইনপুট/আউটপুট</span>
+          </div>
+          <div class="flex items-center gap-2 px-1.5 py-1">
+            <svg width="26" height="18" viewBox="0 0 28 18" class="shrink-0" aria-hidden="true">
+              <rect x="2" y="2.5" width="24" height="13" rx="2" fill="#FFFFFF" stroke="#5B635E" stroke-width="1.6" />
+            </svg>
+            <span class="text-xs font-medium text-charcoal">প্রক্রিয়া</span>
+          </div>
+          <div class="flex items-center gap-2 px-1.5 py-1">
+            <svg width="26" height="18" viewBox="0 0 28 18" class="shrink-0" aria-hidden="true">
+              <polygon points="14,1.5 26.5,9 14,16.5 1.5,9" fill="#FFFFFF" stroke="#B5894C" stroke-width="1.6" />
+            </svg>
+            <span class="text-xs font-medium text-charcoal">সিদ্ধান্ত</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem Switcher Tabs (Mobile scroll-snap pill bar + MD+ tabs) -->
+      <nav aria-label="সমস্যা নির্বাচন" class="problem-nav-wrap mt-5 -mb-px pb-px">
+        <div class="problem-nav-scroll md:flex-wrap md:gap-1.5">
+          <button
+            type="button"
+            data-problem="leap"
+            class="problem-tab shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm md:rounded-t-lg md:rounded-b-none md:border-b-0 md:px-4 md:py-2.5"
+          >
+            ১. Leap Year (অধিবর্ষ)
+          </button>
+          <button
+            type="button"
+            data-problem="minmax3"
+            class="problem-tab shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm md:rounded-t-lg md:rounded-b-none md:border-b-0 md:px-4 md:py-2.5"
+          >
+            ২. তিনটি সংখ্যার বৃহত্তম/ক্ষুদ্রতম
+          </button>
+          <button
+            type="button"
+            data-problem="range200"
+            class="problem-tab shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm md:rounded-t-lg md:rounded-b-none md:border-b-0 md:px-4 md:py-2.5"
+          >
+            ৩. ১ থেকে ২০০ প্রদর্শন
+          </button>
+          <button
+            type="button"
+            data-problem="factorial"
+            class="problem-tab shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm md:rounded-t-lg md:rounded-b-none md:border-b-0 md:px-4 md:py-2.5"
+          >
+            ৪. Factorial নির্ণয়
+          </button>
+          <button
+            type="button"
+            data-problem="sum1toN"
+            class="problem-tab shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm md:rounded-t-lg md:rounded-b-none md:border-b-0 md:px-4 md:py-2.5"
+          >
+            ৫. ১ + ২ + … + N যোগফল
+          </button>
+          <button
+            type="button"
+            data-problem="oddSqSeries"
+            class="problem-tab shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm md:rounded-t-lg md:rounded-b-none md:border-b-0 md:px-4 md:py-2.5"
+          >
+            ৬. ১² + ৩² + … + N² ধারা
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-7xl px-3.5 py-4 pb-24 sm:px-6 sm:py-6 lg:px-8 lg:pb-10">
+    <!-- Problem Context Banner -->
+    <section class="mb-5 rounded-xl border border-borderSubtle bg-paper p-4 sm:p-5">
+      <div class="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="problem-badge" class="shrink-0 rounded-md bg-sageSoft px-2.5 py-0.5 text-xs font-semibold text-sage">
+              সমস্যা ০১
+            </span>
+            <h2 id="problem-title" class="text-base font-bold text-charcoal sm:text-xl"></h2>
+          </div>
+          <p id="problem-summary" class="fluid-body mt-1.5 text-slateMuted"></p>
+        </div>
+
+        <!-- Toggle for Problem 2 (Largest / Smallest) -->
+        <div id="minmax-toggle-wrap" class="hidden w-full shrink-0 items-center rounded-lg border border-borderSubtle bg-stoneBg p-1 sm:w-auto">
+          <button
+            type="button"
+            id="mode-max-btn"
+            class="min-h-[44px] flex-1 rounded-md px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-0 sm:flex-initial sm:text-sm"
+          >
+            বৃহত্তম (Largest)
+          </button>
+          <button
+            type="button"
+            id="mode-min-btn"
+            class="min-h-[44px] flex-1 rounded-md px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-0 sm:flex-initial sm:text-sm"
+          >
+            ক্ষুদ্রতম (Smallest)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsive Multi-Column Layout (1 col <900px, 12-col lg+) -->
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+      <!-- Left Column: Inputs, Controls, Algorithm Steps, Dry-Run Table -->
+      <div class="min-w-0 space-y-5 lg:col-span-6 lg:space-y-6">
+        <!-- Live Input & Execution Controls -->
+        <section class="rounded-xl border border-borderSubtle bg-paper p-4 sm:p-5">
+          <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-charcoal">ইনপুট ও ধাপ নিয়ন্ত্রণ</h3>
+            <span id="final-result-pill" class="rounded-full border border-borderSubtle bg-stoneBg px-3 py-1 text-xs font-semibold text-sage">
+              ফলাফল প্রস্তুত
+            </span>
+          </div>
+
+          <!-- Dynamic Input Fields -->
+          <div id="inputs-container" class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
+
+          <!-- Playback Buttons (Desktop/Tablet) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="play-btn"
+              class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-sage px-4 py-2 text-sm font-semibold text-white transition hover:opacity-95 sm:flex-initial"
+            >
+              <span>▶</span> <span id="play-label">চালান (Play)</span>
+            </button>
+            <button
+              type="button"
+              id="step-btn"
+              class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-borderSubtle bg-paper px-3.5 py-2 text-sm font-semibold text-charcoal transition hover:bg-stoneBg sm:flex-initial"
+            >
+              পরবর্তী ধাপ →
+            </button>
+            <button
+              type="button"
+              id="reset-btn"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-borderSubtle bg-stoneBg px-3.5 py-2 text-sm font-medium text-slateMuted transition hover:text-charcoal"
+            >
+              রিসেট
+            </button>
+            <div class="w-full text-right text-xs font-medium text-slateMuted sm:ml-auto sm:w-auto">
+              ধাপ: <span id="step-counter" class="code-font font-semibold text-charcoal">০ / ০</span>
+            </div>
+          </div>
+
+          <!-- Active Step Live Note -->
+          <div id="current-step-banner" class="fluid-body mt-4 rounded-lg border border-amberMute/35 bg-amberSoft px-3.5 py-2.5 text-charcoal">
+            <span class="font-semibold text-amberMute">বর্তমান অবস্থা:</span>
+            <span id="current-step-text" class="ml-1"></span>
+          </div>
+        </section>
+
+        <!-- Interactive Algorithm Steps -->
+        <section class="rounded-xl border border-borderSubtle bg-paper p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-1">
+            <h3 class="text-base font-bold text-charcoal">অ্যালগরিদমের ধাপসমূহ</h3>
+            <span class="text-xs text-slateMuted">যেকোনো ধাপে ক্লিক করে দেখুন</span>
+          </div>
+          <ol id="algorithm-steps-list" class="space-y-2"></ol>
+        </section>
+
+        <!-- Dry-Run Trace Table -->
+        <section class="rounded-xl border border-borderSubtle bg-paper p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-charcoal">ড্রাই-রান ট্রেস টেবিল (Dry-Run Trace)</h3>
+            <div id="range-toggle-wrap" class="hidden items-center gap-2">
+              <button
+                type="button"
+                id="toggle-all-200-btn"
+                class="min-h-[36px] rounded-md border border-borderSubtle bg-stoneBg px-3 py-1 text-xs font-semibold text-charcoal hover:bg-sageSoft hover:text-sage"
+              >
+                সব ১–২০০ দেখান
+              </button>
+            </div>
+          </div>
+          <div class="max-h-72 overflow-x-auto overflow-y-auto rounded-lg border border-borderSubtle">
+            <table class="min-w-[500px] w-full divide-y divide-borderSubtle text-left text-xs sm:text-sm">
+              <thead id="trace-thead" class="sticky top-0 bg-stoneBg text-[11px] font-semibold uppercase tracking-wide text-slateMuted sm:text-xs"></thead>
+              <tbody id="trace-tbody" class="divide-y divide-borderSubtle bg-paper"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: SVG Flowchart -->
+      <div class="min-w-0 lg:col-span-6">
+        <section class="rounded-xl border border-borderSubtle bg-paper p-4 sm:p-5 lg:sticky lg:top-6">
+          <div class="mb-3 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-charcoal">ফ্লোচার্ট (Flowchart)</h3>
+              <p class="text-xs text-slateMuted">সক্রিয় নোড ও পথ সোনালি-অ্যাম্বার বা সেজ রঙে হাইলাইট হয়</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                id="fc-zoom-out"
+                aria-label="ফ্লোচার্ট ছোট করুন"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-borderSubtle bg-stoneBg text-sm font-bold text-charcoal hover:bg-paper"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                id="fc-zoom-reset"
+                class="inline-flex h-9 items-center justify-center rounded-lg border border-borderSubtle bg-stoneBg px-2.5 text-xs font-semibold text-charcoal hover:bg-paper"
+              >
+                <span id="fc-zoom-label">১০০%</span>
+              </button>
+              <button
+                type="button"
+                id="fc-zoom-in"
+                aria-label="ফ্লোচার্ট বড় করুন"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-borderSubtle bg-stoneBg text-sm font-bold text-charcoal hover:bg-paper"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-2.5 flex items-center gap-3 text-xs text-slateMuted">
+            <span class="inline-flex items-center gap-1">
+              <span class="h-2.5 w-2.5 rounded-full bg-sage"></span> হ্যাঁ / সত্য
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="h-2.5 w-2.5 rounded-full bg-terra"></span> না / মিথ্যা
+            </span>
+          </div>
+
+          <div class="overflow-x-auto overflow-y-hidden rounded-xl border border-borderSubtle bg-stoneBg p-2.5 sm:p-3">
+            <div id="flowchart-zoom-frame" class="mx-auto transition-[width] duration-150" style="width: 100%;">
+              <svg
+                id="flowchart-svg"
+                viewBox="0 0 640 620"
+                preserveAspectRatio="xMidYMid meet"
+                class="block h-auto w-full select-none"
+                role="img"
+                aria-label="ইন্টারঅ্যাক্টিভ ফ্লোচার্ট ডায়াগ্রাম"
+              ></svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Step-by-Step Explanation & Real-World Analogy (Mobile Accordions / Desktop Cards) -->
+    <section class="mt-6 rounded-xl border border-borderSubtle bg-paper p-4 sm:mt-8 sm:p-6">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div class="min-w-0 lg:col-span-8">
+          <h3 class="text-base font-bold text-charcoal sm:text-lg">ধাপে ধাপে ব্যাখ্যা (Step-by-Step Explanation)</h3>
+          <p class="fluid-body mt-1 text-slateMuted">প্রতিটি ধাপ কেন প্রয়োজন এবং শর্ত কীভাবে কাজ করে তার সহজ বাংলা বিশ্লেষণ।</p>
+          <div id="detailed-explanations" class="mt-4 space-y-2.5"></div>
+        </div>
+
+        <div class="min-w-0 space-y-3 lg:col-span-4 lg:space-y-4">
+          <!-- Real-world Analogy -->
+          <details open class="group rounded-xl border border-borderSubtle bg-stoneBg p-4">
+            <summary class="flex min-h-[36px] cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-sage">
+              <span>বাস্তব উদাহরণ (Analogy)</span>
+              <span class="text-slateMuted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <h4 id="analogy-title" class="mt-2 text-base font-bold text-charcoal"></h4>
+            <p id="analogy-text" class="fluid-body mt-1.5 text-slateMuted"></p>
+          </details>
+
+          <!-- Edge Cases Note -->
+          <details open class="group rounded-xl border border-borderSubtle bg-stoneBg p-4">
+            <summary class="flex min-h-[36px] cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-amberMute">
+              <span>ব্যতিক্রম ও সতর্কতা (Edge Cases)</span>
+              <span class="text-slateMuted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <ul id="edge-cases-list" class="fluid-body mt-2 list-disc space-y-1.5 pl-4 text-slateMuted"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brief Self-Check Mini Quiz -->
+    <section class="mt-5 rounded-xl border border-borderSubtle bg-paper p-4 sm:mt-6 sm:p-6">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 class="text-base font-bold text-charcoal sm:text-lg">নিজেকে যাচাই করুন (Mini Self-Check)</h3>
+          <p class="text-xs text-slateMuted sm:text-sm">নির্বাচিত সমস্যা অনুযায়ী একটি সংক্ষিপ্ত ধারণা যাচাই প্রশ্ন।</p>
+        </div>
+        <span id="quiz-status" class="text-xs font-semibold text-sage"></span>
+      </div>
+
+      <div id="quiz-card" class="mt-4 rounded-xl border border-borderSubtle bg-stoneBg p-3.5 sm:p-4">
+        <p id="quiz-question" class="fluid-body font-semibold text-charcoal"></p>
+        <div id="quiz-options" class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+        <div id="quiz-feedback" class="fluid-body mt-3 hidden rounded-lg border p-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Sticky Mobile Playback Strip -->
+  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-borderSubtle bg-paper/95 px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+    <div class="mx-auto flex max-w-xl items-center gap-2">
+      <button
+        type="button"
+        id="mobile-play-btn"
+        class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-sage px-3 text-sm font-semibold text-white"
+      >
+        <span>▶</span> <span id="mobile-play-label">চালান</span>
+      </button>
+      <button
+        type="button"
+        id="mobile-step-btn"
+        class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-borderSubtle bg-stoneBg px-3 text-sm font-semibold text-charcoal"
+      >
+        পরবর্তী →
+      </button>
+      <button
+        type="button"
+        id="mobile-reset-btn"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-borderSubtle bg-paper px-3 text-xs font-semibold text-slateMuted"
+      >
+        রিসেট
+      </button>
+    </div>
+  </div>
+
+  <footer class="mt-10 border-t border-borderSubtle bg-paper py-5 pb-24 text-center text-xs text-slateMuted lg:pb-6">
+    অ্যালগরিদম ও ফ্লোচার্ট ল্যাব • শান্ত একাডেমিক রেফারেন্স • builds by <strong class="font-bold text-charcoal">Md Jaoyad</strong>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * Algorithm & Flowchart Interactive Lab (Bangla)
+     * Self-contained client-side engine supporting 4 problems:
+     *   1. leap       - Leap Year / অধিবর্ষ
+     *   2. minmax3    - Largest / Smallest of 3 numbers (toggleable)
+     *   3. range200   - Print numbers 1 to 200 (with preview/all toggle)
+     *   4. factorial  - Factorial calculation (including 0! = 1)
+     * =========================================================================
+     */
+
+    // Convert ASCII digits to Bangla digits for display
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(val) {
+      return String(val).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+    }
+
+    // Problem definitions with steps, explanations, analogies, edge cases, and quiz
+    const PROBLEMS = {
+      leap: {
+        badge: 'সমস্যা ০১',
+        title: 'Leap Year বা অধিবর্ষ নির্ণয়ের অ্যালগরিদম ও ফ্লোচার্ট',
+        summary: 'কোনো সাল ৪ দিয়ে বিভাজ্য হলে এবং ১০০ দিয়ে বিভাজ্য না হলে অথবা ৪০০ দিয়ে বিভাজ্য হলে সেটি অধিবর্ষ (Leap Year)।',
+        inputs: [
+          { id: 'year', label: 'সাল (Year)', type: 'number', value: 2000, min: 1, max: 9999 }
+        ],
+        steps: [
+          { id: 'start', text: 'ধাপ ১: শুরু (Start) করুন।' },
+          { id: 'input', text: 'ধাপ ২: সাল (Y) ইনপুট হিসেবে নিন।' },
+          { id: 'd400', text: 'ধাপ ৩: Y কি ৪০০ দ্বারা নিঃশেষে বিভাজ্য? (Y % 400 == 0)' },
+          { id: 'd100', text: 'ধাপ ৪: Y কি ১০০ দ্বারা নিঃশেষে বিভাজ্য? (Y % 100 == 0)' },
+          { id: 'd4', text: 'ধাপ ৫: Y কি ৪ দ্বারা নিঃশেষে বিভাজ্য? (Y % 4 == 0)' },
+          { id: 'leap', text: 'ধাপ ৬: "Leap Year (অধিবর্ষ)" প্রদর্শন করুন।' },
+          { id: 'notleap', text: 'ধাপ ৭: "Not a Leap Year" প্রদর্শন করুন।' },
+          { id: 'stop', text: 'ধাপ ৮: শেষ (Stop) করুন।' }
+        ],
+        traceColumns: ['ধাপ', 'শর্ত / ক্রিয়া', 'Y % 400', 'Y % 100', 'Y % 4', 'ফলাফল'],
+        explanations: [
+          { step: 'ধাপ ১–২', body: 'প্রথমে প্রোগ্রাম শুরু করে ব্যবহারকারীর কাছ থেকে একটি পূর্ণসংখ্যা সাল Y গ্রহণ করা হয়।' },
+          { step: 'ধাপ ৩ (৪০০-এর নিয়ম)', body: 'শতাব্দী বর্ষের (যেমন ২০০০, ২৪০০) জ্যোতির্বিজ্ঞানগত ভারসাম্য ঠিক রাখতে ৪০০ দিয়ে বিভাজ্য হলে সরাসরি অধিবর্ষ ধরা হয়।' },
+          { step: 'ধাপ ৪ (১০০-এর নিয়ম)', body: 'যদি ৪০০ দিয়ে বিভাজ্য না হয় কিন্তু ১০০ দিয়ে বিভাজ্য হয় (যেমন ১৯০০, ২১০০), তবে সেটি অধিবর্ষ নয়।' },
+          { step: 'ধাপ ৫ (৪-এর নিয়ম)', body: 'বাকি সাধারণ সালগুলোর ক্ষেত্রে ৪ দিয়ে নিঃশেষে বিভাজ্য হলে অধিবর্ষ, নতুবা সাধারণ বছর।' }
+        ],
+        analogy: {
+          title: 'ক্যালেন্ডারের অতিরিক্ত দিন',
+          text: 'পৃথিবী সূর্যের চারদিকে ঘুরতে প্রায় ৩৬৫.২৪২৫ দিন নেয়। প্রতি ৪ বছরে সেই বাড়তি ভগ্নাংশ জমিয়ে ফেব্রুয়ারিতে ২৯ তারিখ যোগ করা হয়—তবে শতাব্দীর হিসাব ঠিক রাখতে ক্যালেন্ডার-নিয়ন্ত্রক ৪০০ ও ১০০-এর যাচাই করেন।'
+        },
+        edgeCases: [
+          '১৯০০ সাল ৪ ও ১০০ দিয়ে বিভাজ্য কিন্তু ৪০০ দিয়ে নয়—তাই এটি Leap Year নয়।',
+          '২০০০ সাল ৪০০ দিয়ে বিভাজ্য—তাই এটি Leap Year।',
+          '২০২৪ সাল ৪ দিয়ে বিভাজ্য ও ১০০ দিয়ে নয়—তাই এটি Leap Year।'
+        ],
+        quiz: {
+          q: '১৯০০ সাল কি Leap Year (অধিবর্ষ)?',
+          options: [
+            'হ্যাঁ, কারণ এটি ৪ দিয়ে বিভাজ্য',
+            'না, কারণ এটি ১০০ দিয়ে বিভাজ্য কিন্তু ৪০০ দিয়ে নয়',
+            'হ্যাঁ, কারণ এটি শতাব্দী বর্ষ',
+            'নির্ধারণ করা সম্ভব নয়'
+          ],
+          correct: 1,
+          explain: '১৯০০ % ৪০০ ≠ ০ এবং ১৯০০ % ১০০ == ০ হওয়ায় এটি অধিবর্ষ নয়।'
+        }
+      },
+
+      minmax3: {
+        badge: 'সমস্যা ০২',
+        title: 'তিনটি সংখ্যার মধ্যে বৃহত্তম/ক্ষুদ্রতম সংখ্যাটি নির্ণয়ের অ্যালগরিদম ও ফ্লোচার্ট',
+        summary: 'তিনটি সংখ্যা (A, B, C) তুলনা করে নির্বাচিত মোড অনুযায়ী বৃহত্তম অথবা ক্ষুদ্রতম সংখ্যা নির্ণয় করা হয়।',
+        inputs: [
+          { id: 'a', label: 'প্রথম সংখ্যা (A)', type: 'number', value: 42 },
+          { id: 'b', label: 'দ্বিতীয় সংখ্যা (B)', type: 'number', value: 78 },
+          { id: 'c', label: 'তৃতীয় সংখ্যা (C)', type: 'number', value: 29 }
+        ],
+        traceColumns: ['ধাপ', 'তুলনা', 'A', 'B', 'C', 'বর্তমান মান'],
+        analogy: {
+          title: 'তিন শিক্ষার্থীর নম্বর যাচাই',
+          text: 'ধরুন তিনজন শিক্ষার্থীর নম্বর A, B, C। প্রথমে A ও B-এর মধ্যে সেরাটি বাছাই করে, তারপর সেই বিজয়ীকে C-এর সাথে তুলনা করে চূড়ান্ত বৃহত্তম বা ক্ষুদ্রতম নম্বর নির্ধারণ করা হয়।'
+        },
+        edgeCases: [
+          'সব সংখ্যা সমান হলে (যেমন ১৫, ১৫, ১৫) ফলাফল ১৫ হবে।',
+          'ঋণাত্মক সংখ্যাতেও (যেমন -১০, -৩, -২৫) তুলনার যুক্তি একইভাবে কাজ করে।',
+          'বৃহত্তম মোডে `>` এবং ক্ষুদ্রতম মোডে `<` চিহ্ন ব্যবহৃত হয়।'
+        ],
+        quiz: {
+          q: 'A = 12, B = 25, C = 9 হলে "ক্ষুদ্রতম (Smallest)" নির্ণয়ের চূড়ান্ত আউটপুট কী হবে?',
+          options: ['25', '12', '9', '0'],
+          correct: 2,
+          explain: 'প্রথমে min(12, 25) = 12, এরপর min(12, 9) = 9।'
+        }
+      },
+
+      range200: {
+        badge: 'সমস্যা ০৩',
+        title: '১ থেকে ২০০ পর্যন্ত সংখ্যা প্রদর্শনের জন্য অ্যালগরিদম ও ফ্লোচার্ট',
+        summary: 'একটি কাউন্টার চলক (N) ১ থেকে শুরু করে ধাপে ধাপে ১ করে বাড়িয়ে ২০০ পর্যন্ত প্রদর্শন করা হয়।',
+        inputs: [
+          { id: 'limit', label: 'শেষ সীমা (Max)', type: 'number', value: 200, min: 1, max: 200 }
+        ],
+        steps: [
+          { id: 'start', text: 'ধাপ ১: শুরু (Start) করুন।' },
+          { id: 'init', text: 'ধাপ ২: N = ১ ধরুন।' },
+          { id: 'cond', text: 'ধাপ ৩: N ≤ ২০০ কি সত্য?' },
+          { id: 'print', text: 'ধাপ ৪: N-এর মান প্রদর্শন করুন।' },
+          { id: 'inc', text: 'ধাপ ৫: N = N + ১ করুন এবং ধাপ ৩-এ ফিরে যান।' },
+          { id: 'stop', text: 'ধাপ ৬: শেষ (Stop) করুন।' }
+        ],
+        traceColumns: ['ধাপ', 'কাজ', 'N', 'N ≤ ২০০?', 'আউটপুট'],
+        explanations: [
+          { step: 'ধাপ ১–২', body: 'লুপ শুরু করার আগে কাউন্টার N-কে প্রারম্ভিক মান ১-এ সেট করা হয়।' },
+          { step: 'ধাপ ৩ (শর্ত)', body: 'N ≤ ২০০ যাচাই করে নিশ্চিত হওয়া যায় যে সীমা অতিক্রম করেছে কি না।' },
+          { step: 'ধাপ ৪–৫ (আপডেট)', body: 'শর্ত সত্য হলে N ছাপানো হয় এবং N = N + ১ করে পরের সংখ্যার দিকে এগিয়ে যায়।' },
+          { step: 'ধাপ ৬ (সমাপ্তি)', body: 'N ২০১ হলে শর্ত মিথ্যা হয় এবং লুপ থেকে বের হয়ে প্রোগ্রাম শেষ হয়।' }
+        ],
+        analogy: {
+          title: 'শ্রেণিকক্ষের রোল কল',
+          text: 'শিক্ষক রোল ১ থেকে শুরু করে একে একে নাম ডাকেন। যতক্ষণ রোল ২০০-এর মধ্যে থাকে, ডাক চলতে থাকে; ২০০ শেষ হলে তালিকা বন্ধ হয়।'
+        },
+        edgeCases: [
+          'লুপে N = N + 1 না বাড়ালে অসীম লুপ (Infinite Loop) তৈরি হতে পারে।',
+          'পারফরম্যান্স ও পঠনযোগ্যতার জন্য টেবিলে প্রথম কয়েকটি ও শেষ ধাপ দেখানো হয়; চাইলে সব ১–২০০ দেখা যায়।'
+        ],
+        quiz: {
+          q: '১ থেকে ২০০ প্রদর্শনের লুপে N = N + 1 বাদ দিলে কী ঘটবে?',
+          options: [
+            'শুধু ২০০ প্রদর্শিত হবে',
+            'অসীম লুপ (Infinite Loop) তৈরি হবে',
+            'প্রোগ্রাম এরর ছাড়াই ১–১৯৯ দেখাবে',
+            'শূন্য প্রদর্শিত হবে'
+          ],
+          correct: 1,
+          explain: 'N সবসময় ১ থাকায় N ≤ ২০০ শর্ত কখনো মিথ্যা হবে না এবং লুপ থামবে না।'
+        }
+      },
+
+      factorial: {
+        badge: 'সমস্যা ০৪',
+        title: 'Factorial নির্ণয়ের অ্যালগরিদম ও ফ্লোচার্ট',
+        summary: 'প্রদত্ত অঋণাত্মক পূর্ণসংখ্যা N-এর ফ্যাক্টোরিয়াল (N! = 1 × 2 × 3 × ... × N) গুণফল প্রক্রিয়ায় নির্ণয় করা হয়।',
+        inputs: [
+          { id: 'n', label: 'সংখ্যা (N)', type: 'number', value: 5, min: 0, max: 12 }
+        ],
+        steps: [
+          { id: 'start', text: 'ধাপ ১: শুরু (Start) করুন।' },
+          { id: 'input', text: 'ধাপ ২: N ইনপুট নিন।' },
+          { id: 'init', text: 'ধাপ ৩: Fact = ১ এবং i = ১ ধরুন।' },
+          { id: 'cond', text: 'ধাপ ৪: i ≤ N কি সত্য?' },
+          { id: 'calc', text: 'ধাপ ৫: Fact = Fact × i এবং i = i + ১ করুন।' },
+          { id: 'print', text: 'ধাপ ৬: Fact প্রদর্শন করুন।' },
+          { id: 'stop', text: 'ধাপ ৭: শেষ (Stop) করুন।' }
+        ],
+        traceColumns: ['ধাপ', 'কাজ', 'i', 'Fact', 'i ≤ N?'],
+        explanations: [
+          { step: 'ধাপ ১–৩', body: 'গুণফলের প্রাথমিক মান Fact = ১ ধরা হয় (কারণ ০ দিয়ে শুরু করলে সব গুণফল ০ হয়ে যেত)।' },
+          { step: 'ধাপ ৪–৫', body: 'i = ১ থেকে N পর্যন্ত প্রতিটি পূর্ণসংখ্যা দিয়ে Fact-কে গুণ করা হয় এবং i এক করে বাড়ানো হয়।' },
+          { step: 'ধাপ ৬–৭', body: 'i > N হলে লুপ শেষ হয় এবং চূড়ান্ত Fact মান প্রদর্শিত হয়।' }
+        ],
+        analogy: {
+          title: 'বই সাজানোর বিন্যাস',
+          text: 'ধরুন আপনার কাছে ৫টি ভিন্ন বই আছে। প্রথম স্থানে ৫টি, দ্বিতীয় স্থানে ৪টি, এভাবে ক্রমান্বয়ে গুণ করে মোট সাজানোর উপায় পাওয়া যায়—এটাই ৫!।'
+        },
+        edgeCases: [
+          '0! = 1 (লুপ শুরু হওয়ার আগেই Fact = 1 থাকায় শূন্যের ক্ষেত্রেও সঠিক উত্তর আসে)।',
+          'বড় N-এর জন্য Fact দ্রুত বৃদ্ধি পায় (যেমন 12! = 479,001,600), তাই ল্যাবে N ≤ 12 রাখা হয়েছে।'
+        ],
+        quiz: {
+          q: '0! (Zero Factorial)-এর মান কত?',
+          options: ['0', '1', 'undefined', 'N'],
+          correct: 1,
+          explain: 'গাণিতিক সংজ্ঞা ও অ্যালগরিদমের প্রারম্ভিক Fact = 1 অনুযায়ী 0! = 1।'
+        }
+      },
+
+      sum1toN: {
+        badge: 'সমস্যা ০৫',
+        title: '১ + ২ + ৩ + ...... + N পর্যন্ত সংখ্যাগুলোর যোগফল নির্ণয়',
+        summary: 'একটি অ্যাকুমুলেটর চলক (Sum = 0) ব্যবহার করে i = 1 থেকে N পর্যন্ত প্রতিটি সংখ্যা যোগ করা হয় (সূত্র যাচাই: N(N+1)/2)।',
+        inputs: [
+          { id: 'sumN', label: 'শেষ সংখ্যা (N)', type: 'number', value: 6, min: 1, max: 50 }
+        ],
+        steps: [
+          { id: 'start', text: 'ধাপ ১: শুরু (Start) করুন।' },
+          { id: 'input', text: 'ধাপ ২: N ইনপুট নিন।' },
+          { id: 'init', text: 'ধাপ ৩: Sum = ০ এবং i = ১ ধরুন।' },
+          { id: 'cond', text: 'ধাপ ৪: i ≤ N কি সত্য?' },
+          { id: 'calc', text: 'ধাপ ৫: Sum = Sum + i এবং i = i + ১ করুন।' },
+          { id: 'print', text: 'ধাপ ৬: Sum প্রদর্শন করুন।' },
+          { id: 'stop', text: 'ধাপ ৭: শেষ (Stop) করুন।' }
+        ],
+        traceColumns: ['ধাপ', 'কাজ', 'i', 'Sum', 'i ≤ N?'],
+        explanations: [
+          { step: 'ধাপ ১–৩', body: 'যোগফলের প্রাথমিক মান Sum = 0 এবং কাউন্টার i = 1 রাখা হয় যাতে প্রথম সংখ্যা থেকে জমা শুরু হয়।' },
+          { step: 'ধাপ ৪–৫', body: 'যতক্ষণ i ≤ N, ততক্ষণ Sum = Sum + i করে বর্তমান সংখ্যা যোগ করা হয় এবং i = i + 1 দিয়ে পরের ধাপে যাওয়া হয়।' },
+          { step: 'ধাপ ৬–৭', body: 'লুপ শেষ হলে চূড়ান্ত Sum ছাপানো হয়। গাণিতিক সূত্রে এটি N × (N + 1) / 2-এর সমান।' }
+        ],
+        analogy: {
+          title: 'হুন্ডিতে প্রতিদিন টাকা জমানো',
+          text: 'প্রথম দিন ১ টাকা, দ্বিতীয় দিন ২ টাকা, তৃতীয় দিন ৩ টাকা—এভাবে N দিন পর্যন্ত হুন্ডিতে জমালে মোট জমানো টাকাই হলো ১ + ২ + … + N।'
+        },
+        edgeCases: [
+          'Sum = 0 দিয়ে শুরু না করলে আগের অজানা মান (Garbage Value) যোগ হয়ে ভুল উত্তর আসতে পারে।',
+          'N = 1 হলে লুপ একবার চলে এবং Sum = 1 হয়।'
+        ],
+        quiz: {
+          q: 'N = 5 হলে ১ + ২ + ৩ + ৪ + ৫-এর যোগফল কত?',
+          options: ['10', '15', '20', '25'],
+          correct: 1,
+          explain: '5 × (5 + 1) / 2 = 15 (অথবা ১+২+৩+৪+৫ = ১৫)।'
+        }
+      },
+
+      oddSqSeries: {
+        badge: 'সমস্যা ০৬',
+        title: '১² + ৩² + ৫² + ...... + N² ধারার যোগফল নির্ণয়',
+        summary: 'শুধুমাত্র i = i + 1 এর জায়গায় i = i + 2 এবং sum = sum + i এর জায়গায় sum = sum + i * i হবে। (লুপ শর্ত: i ≤ N, যেখানে N একটি বিজোড় সীমা)।',
+        inputs: [
+          { id: 'oddN', label: 'শেষ বিজোড় ভিত্তি (N)', type: 'number', value: 5, min: 1, max: 15 }
+        ],
+        steps: [
+          { id: 'start', text: 'ধাপ ১: শুরু (Start) করুন।' },
+          { id: 'input', text: 'ধাপ ২: N ইনপুট নিন (যেমন ১, ৩, ৫, ৭…)।' },
+          { id: 'init', text: 'ধাপ ৩: Sum = ০ এবং i = ১ ধরুন।' },
+          { id: 'cond', text: 'ধাপ ৪: i ≤ N কি সত্য?' },
+          { id: 'calc', text: 'ধাপ ৫: Sum = Sum + i * i এবং i = i + ২ করুন।' },
+          { id: 'print', text: 'ধাপ ৬: Sum প্রদর্শন করুন।' },
+          { id: 'stop', text: 'ধাপ ৭: শেষ (Stop) করুন।' }
+        ],
+        traceColumns: ['ধাপ', 'কাজ', 'i', 'i²', 'Sum'],
+        explanations: [
+          { step: 'পার্থক্য নোট', body: 'সমস্যা ৫-এর তুলনায় এখানে শুধুমাত্র `i = i + 1`-এর জায়গায় `i = i + 2` এবং `Sum = Sum + i`-এর জায়গায় `Sum = Sum + i * i` ব্যবহার করা হয়েছে।' },
+          { step: 'শর্তের স্পষ্টতা (i ≤ N)', body: 'ধারাটি ১² + ৩² + ৫² + … + N² হওয়ায় ভিত্তি i-কে N-এর সাথে তুলনা করা হয় (`i ≤ N`), অর্থাৎ `i * i ≤ N²`-এর সমতুল্য যুক্তি।' },
+          { step: 'ধাপ ৬–৭', body: 'i > N হলে লুপ থামে এবং বর্গগুলোর সমষ্টি Sum প্রদর্শিত হয়।' }
+        ],
+        analogy: {
+          title: 'বিজোড় বর্গাকার টাইলসের ক্ষেত্রফল',
+          text: '১×১, ৩×৩ ও ৫×৫ মাপের বর্গাকার টাইলস পাশাপাশি রাখলে মোট ক্ষেত্রফল হয় ১² + ৩² + ৫² = ৩৫।'
+        },
+        edgeCases: [
+          'N যদি জোড় সংখ্যা হয় (যেমন ৬), তবে i = ১, ৩, ৫ পর্যন্ত চলে; ৭ হলে ৫²-এর পর ৭²-ও যুক্ত হবে।'
+        ],
+        quiz: {
+          q: '১² + ৩² + ৫² ধারার যোগফল কত?',
+          options: ['15', '25', '35', '55'],
+          correct: 2,
+          explain: '1² + 3² + 5² = 1 + 9 + 25 = 35।'
+        }
+      }
+    };
+
+    // App State
+    const state = {
+      problemKey: 'leap',
+      minmaxMode: 'max', // 'max' | 'min'
+      inputs: {
+        year: 2000,
+        a: 42,
+        b: 78,
+        c: 29,
+        limit: 200,
+        n: 5,
+        sumN: 6,
+        oddN: 5
+      },
+      trace: [],
+      stepIndex: 0,
+      isPlaying: false,
+      timerId: null,
+      showAll200: false,
+      fcZoom: 100,
+      quizAnswered: {}
+    };
+
+    // Helper: get dynamic steps & explanations for problem 2
+    function getProblemConfig(key = state.problemKey) {
+      if (key !== 'minmax3') return PROBLEMS[key];
+      const isMax = state.minmaxMode === 'max';
+      const opLabel = isMax ? 'বৃহত্তম' : 'ক্ষুদ্রতম';
+      const sym = isMax ? '>' : '<';
+      return {
+        ...PROBLEMS.minmax3,
+        steps: [
+          { id: 'start', text: 'ধাপ ১: শুরু (Start) করুন।' },
+          { id: 'input', text: 'ধাপ ২: তিনটি সংখ্যা A, B, C ইনপুট নিন।' },
+          { id: 'cmpAB', text: `ধাপ ৩: A ${sym} B কি সত্য?` },
+          { id: 'cmpAC', text: `ধাপ ৪: A ${sym} C কি সত্য?` },
+          { id: 'cmpBC', text: `ধাপ ৫: B ${sym} C কি সত্য?` },
+          { id: 'outA', text: `ধাপ ৬: A-কে ${opLabel} সংখ্যা হিসেবে প্রদর্শন করুন।` },
+          { id: 'outB', text: `ধাপ ৭: B-কে ${opLabel} সংখ্যা হিসেবে প্রদর্শন করুন।` },
+          { id: 'outC', text: `ধাপ ৮: C-কে ${opLabel} সংখ্যা হিসেবে প্রদর্শন করুন।` },
+          { id: 'stop', text: 'ধাপ ৯: শেষ (Stop) করুন।' }
+        ],
+        explanations: [
+          { step: 'ধাপ ১–২', body: 'তুলনার জন্য তিনটি সংখ্যা A, B এবং C গ্রহণ করা হয়।' },
+          { step: 'ধাপ ৩–৫', body: `${opLabel} নির্ণয়ের জন্য \`${sym}\` শর্তে A বনাম B, এবং তারপর জয়ী সংখ্যাটিকে C-এর সাথে তুলনা করা হয়।` },
+          { step: 'ধাপ ৬–৯', body: `যে সংখ্যাটি উভয় তুলনায় টিকে থাকে, সেটিই ${opLabel} হিসেবে প্রদর্শিত হয়ে প্রোগ্রাম শেষ হয়।` }
+        ]
+      };
+    }
+
+    // Build execution trace for current problem & inputs
+    function buildTrace() {
+      const key = state.problemKey;
+      const trace = [];
+
+      if (key === 'leap') {
+        const y = Number.isFinite(state.inputs.year) ? Math.trunc(state.inputs.year) : 2000;
+        const m400 = ((y % 400) + 400) % 400;
+        const m100 = ((y % 100) + 100) % 100;
+        const m4 = ((y % 4) + 4) % 4;
+        const is400 = m400 === 0;
+        const is100 = m100 === 0;
+        const is4 = m4 === 0;
+        const isLeap = is400 || (!is100 && is4);
+
+        trace.push({ stepId: 'start', edge: null, cells: ['১', 'শুরু', '-', '-', '-', '-'], note: 'অ্যালগরিদম শুরু হয়েছে।' });
+        trace.push({ stepId: 'input', edge: 'e-start-input', cells: ['২', `Y = ${toBn(y)}`, '-', '-', '-', '-'], note: `ইনপুট সাল Y = ${toBn(y)} গৃহীত হয়েছে।` });
+        trace.push({
+          stepId: 'd400',
+          edge: is400 ? 'e-input-d400' : 'e-input-d400',
+          branch: is400 ? 'yes' : 'no',
+          cells: ['৩', 'Y % 400 == 0?', toBn(m400), '-', '-', is400 ? 'হ্যাঁ' : 'না'],
+          note: is400 ? `${toBn(y)} ৪০০ দিয়ে নিঃশেষে বিভাজ্য (হ্যাঁ)।` : `${toBn(y)} % ৪০০ = ${toBn(m400)} (না), তাই ১০০-এর শর্তে যাওয়া হচ্ছে।`
+        });
+
+        if (is400) {
+          trace.push({ stepId: 'leap', edge: 'e-d400-leap', branch: 'yes', cells: ['৬', 'আউটপুট', '০', '-', '-', 'Leap Year'], note: `${toBn(y)} একটি অধিবর্ষ (Leap Year)।` });
+        } else {
+          trace.push({
+            stepId: 'd100',
+            edge: 'e-d400-d100',
+            branch: 'no',
+            cells: ['৪', 'Y % 100 == 0?', toBn(m400), toBn(m100), '-', is100 ? 'হ্যাঁ' : 'না'],
+            note: is100 ? `${toBn(y)} ১০০ দিয়ে বিভাজ্য (হ্যাঁ) — অধিবর্ষ নয়।` : `${toBn(y)} % ১০০ = ${toBn(m100)} (না), ৪-এর শর্ত যাচাই হবে।`
+          });
+
+          if (is100) {
+            trace.push({ stepId: 'notleap', edge: 'e-d100-notleap', branch: 'yes', cells: ['৭', 'আউটপুট', toBn(m400), '০', '-', 'Not Leap Year'], note: `${toBn(y)} শতাব্দী বর্ষ কিন্তু ৪০০ দিয়ে বিভাজ্য নয়।` });
+          } else {
+            trace.push({
+              stepId: 'd4',
+              edge: 'e-d100-d4',
+              branch: 'no',
+              cells: ['৫', 'Y % 4 == 0?', toBn(m400), toBn(m100), toBn(m4), is4 ? 'হ্যাঁ' : 'না'],
+              note: is4 ? `${toBn(y)} ৪ দিয়ে বিভাজ্য (হ্যাঁ)।` : `${toBn(y)} % ৪ = ${toBn(m4)} (না)।`
+            });
+            trace.push({
+              stepId: isLeap ? 'leap' : 'notleap',
+              edge: isLeap ? 'e-d4-leap' : 'e-d4-notleap',
+              branch: isLeap ? 'yes' : 'no',
+              cells: [isLeap ? '৬' : '৭', 'আউটপুট', toBn(m400), toBn(m100), toBn(m4), isLeap ? 'Leap Year' : 'Not Leap Year'],
+              note: isLeap ? `${toBn(y)} একটি অধিবর্ষ (Leap Year)।` : `${toBn(y)} অধিবর্ষ নয়।`
+            });
+          }
+        }
+        trace.push({ stepId: 'stop', edge: isLeap ? 'e-leap-stop' : 'e-notleap-stop', cells: ['৮', 'সমাপ্ত', '-', '-', '-', isLeap ? 'Leap Year' : 'Not Leap Year'], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+      }
+
+      else if (key === 'minmax3') {
+        const A = Number(state.inputs.a ?? 0);
+        const B = Number(state.inputs.b ?? 0);
+        const C = Number(state.inputs.c ?? 0);
+        const isMax = state.minmaxMode === 'max';
+        const cmp = (x, y) => (isMax ? x > y : x < y);
+        const label = isMax ? 'বৃহত্তম' : 'ক্ষুদ্রতম';
+
+        trace.push({ stepId: 'start', edge: null, cells: ['১', 'শুরু', toBn(A), toBn(B), toBn(C), '-'], note: 'তুলনা অ্যালগরিদম শুরু হয়েছে।' });
+        trace.push({ stepId: 'input', edge: 'e-start-input', cells: ['২', 'ইনপুট', toBn(A), toBn(B), toBn(C), '-'], note: `A=${toBn(A)}, B=${toBn(B)}, C=${toBn(C)} গৃহীত হয়েছে।` });
+
+        const ab = cmp(A, B);
+        trace.push({
+          stepId: 'cmpAB',
+          edge: 'e-input-ab',
+          branch: ab ? 'yes' : 'no',
+          cells: ['৩', `A ${isMax ? '>' : '<'} B?`, toBn(A), toBn(B), toBn(C), ab ? 'হ্যাঁ' : 'না'],
+          note: `${toBn(A)} ${isMax ? '>' : '<'} ${toBn(B)} কি সত্য? উত্তর: ${ab ? 'হ্যাঁ' : 'না'}।`
+        });
+
+        if (ab) {
+          const ac = cmp(A, C);
+          trace.push({
+            stepId: 'cmpAC',
+            edge: 'e-ab-ac',
+            branch: 'yes',
+            cells: ['৪', `A ${isMax ? '>' : '<'} C?`, toBn(A), toBn(B), toBn(C), ac ? 'হ্যাঁ' : 'না'],
+            note: `${toBn(A)} ${isMax ? '>' : '<'} ${toBn(C)} কি সত্য? উত্তর: ${ac ? 'হ্যাঁ' : 'না'}।`
+          });
+          if (ac) {
+            trace.push({ stepId: 'outA', edge: 'e-ac-a', branch: 'yes', cells: ['৬', `${label} = A`, toBn(A), toBn(B), toBn(C), toBn(A)], note: `${label} সংখ্যা হলো A = ${toBn(A)}।` });
+            trace.push({ stepId: 'stop', edge: 'e-a-stop', cells: ['৯', 'সমাপ্ত', toBn(A), toBn(B), toBn(C), toBn(A)], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+          } else {
+            trace.push({ stepId: 'outC', edge: 'e-ac-c', branch: 'no', cells: ['৮', `${label} = C`, toBn(A), toBn(B), toBn(C), toBn(C)], note: `${label} সংখ্যা হলো C = ${toBn(C)}।` });
+            trace.push({ stepId: 'stop', edge: 'e-c-stop', cells: ['৯', 'সমাপ্ত', toBn(A), toBn(B), toBn(C), toBn(C)], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+          }
+        } else {
+          const bc = cmp(B, C);
+          trace.push({
+            stepId: 'cmpBC',
+            edge: 'e-ab-bc',
+            branch: 'no',
+            cells: ['৫', `B ${isMax ? '>' : '<'} C?`, toBn(A), toBn(B), toBn(C), bc ? 'হ্যাঁ' : 'না'],
+            note: `${toBn(B)} ${isMax ? '>' : '<'} ${toBn(C)} কি সত্য? উত্তর: ${bc ? 'হ্যাঁ' : 'না'}।`
+          });
+          if (bc) {
+            trace.push({ stepId: 'outB', edge: 'e-bc-b', branch: 'yes', cells: ['৭', `${label} = B`, toBn(A), toBn(B), toBn(C), toBn(B)], note: `${label} সংখ্যা হলো B = ${toBn(B)}।` });
+            trace.push({ stepId: 'stop', edge: 'e-b-stop', cells: ['৯', 'সমাপ্ত', toBn(A), toBn(B), toBn(C), toBn(B)], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+          } else {
+            trace.push({ stepId: 'outC', edge: 'e-bc-c', branch: 'no', cells: ['৮', `${label} = C`, toBn(A), toBn(B), toBn(C), toBn(C)], note: `${label} সংখ্যা হলো C = ${toBn(C)}।` });
+            trace.push({ stepId: 'stop', edge: 'e-c-stop', cells: ['৯', 'সমাপ্ত', toBn(A), toBn(B), toBn(C), toBn(C)], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+          }
+        }
+      }
+
+      else if (key === 'range200') {
+        const limit = Math.min(200, Math.max(1, Number(state.inputs.limit ?? 200)));
+        trace.push({ stepId: 'start', edge: null, cells: ['১', 'শুরু', '-', '-', '-'], note: 'লুপ শুরু হয়েছে।' });
+        trace.push({ stepId: 'init', edge: 'e-start-init', cells: ['২', 'N = ১', '১', '-', '-'], note: 'কাউন্টার N-এর মান ১ নির্ধারণ করা হয়েছে।' });
+
+        const shown = [];
+        for (let n = 1; n <= limit; n++) {
+          const ok = n <= limit;
+          const isSample = state.showAll200 || n <= 4 || n >= limit - 1;
+          if (isSample) {
+            trace.push({ stepId: 'cond', edge: n === 1 ? 'e-init-cond' : 'e-inc-cond', branch: 'yes', cells: ['৩', 'শর্ত যাচাই', toBn(n), 'হ্যাঁ', '-'], note: `N = ${toBn(n)} ≤ ${toBn(limit)} (হ্যাঁ)।` });
+            shown.push(n);
+            trace.push({ stepId: 'print', edge: 'e-cond-print', branch: 'yes', cells: ['৪', 'প্রদর্শন', toBn(n), 'হ্যাঁ', toBn(n)], note: `সংখ্যা ${toBn(n)} প্রদর্শিত হয়েছে।` });
+            trace.push({ stepId: 'inc', edge: 'e-print-inc', cells: ['৫', 'N = N + ১', toBn(n + 1), '-', '-'], note: `N বেড়ে ${toBn(n + 1)} হয়েছে।` });
+          } else if (n === 5) {
+            trace.push({ stepId: 'cond', edge: 'e-inc-cond', branch: 'yes', cells: ['৩', '...', '...', 'হ্যাঁ', `... ১–${toBn(limit)}`], note: `মাঝের ধাপগুলো সংক্ষিপ্ত করা হয়েছে; "সব ১–২০০ দেখান" চাপলে সব দেখা যাবে।` });
+          }
+        }
+        trace.push({ stepId: 'cond', edge: 'e-inc-cond', branch: 'no', cells: ['৩', 'শর্ত মিথ্যা', toBn(limit + 1), 'না', 'সম্পন্ন'], note: `N = ${toBn(limit + 1)} > ${toBn(limit)}, তাই লুপ সমাপ্ত।` });
+        trace.push({ stepId: 'stop', edge: 'e-cond-stop', branch: 'no', cells: ['৬', 'শেষ', toBn(limit + 1), '-', `মোট ${toBn(limit)}টি`], note: `১ থেকে ${toBn(limit)} প্রদর্শন সম্পন্ন।` });
+      }
+
+      else if (key === 'factorial') {
+        const n = Math.min(12, Math.max(0, Math.trunc(Number(state.inputs.n ?? 5))));
+        let fact = 1;
+        trace.push({ stepId: 'start', edge: null, cells: ['১', 'শুরু', '-', '-', '-'], note: 'ফ্যাক্টোরিয়াল গণনা শুরু হয়েছে।' });
+        trace.push({ stepId: 'input', edge: 'e-start-input', cells: ['২', `N = ${toBn(n)}`, '-', '-', '-'], note: `ইনপুট N = ${toBn(n)} গৃহীত হয়েছে।` });
+        trace.push({ stepId: 'init', edge: 'e-input-init', cells: ['৩', 'প্রারম্ভিক মান', '১', '১', '-'], note: 'Fact = ১ এবং i = ১ নির্ধারণ করা হয়েছে।' });
+
+        for (let i = 1; i <= n; i++) {
+          trace.push({ stepId: 'cond', edge: i === 1 ? 'e-init-cond' : 'e-calc-cond', branch: 'yes', cells: ['৪', 'শর্ত যাচাই', toBn(i), toBn(fact), 'হ্যাঁ'], note: `i = ${toBn(i)} ≤ ${toBn(n)} (হ্যাঁ)।` });
+          fact *= i;
+          trace.push({ stepId: 'calc', edge: 'e-cond-calc', branch: 'yes', cells: ['৫', `Fact = Fact × ${toBn(i)}`, toBn(i + 1), toBn(fact), '-'], note: `নতুন Fact = ${toBn(fact)} এবং i = ${toBn(i + 1)}।` });
+        }
+
+        trace.push({ stepId: 'cond', edge: n === 0 ? 'e-init-cond' : 'e-calc-cond', branch: 'no', cells: ['৪', 'লুপ সমাপ্ত', toBn(n + 1), toBn(fact), 'না'], note: `i = ${toBn(n + 1)} > ${toBn(n)}, তাই লুপ শেষ।` });
+        trace.push({ stepId: 'print', edge: 'e-cond-print', branch: 'no', cells: ['৬', 'আউটপুট', '-', toBn(fact), `${toBn(n)}! = ${toBn(fact)}`], note: `চূড়ান্ত ফলাফল ${toBn(n)}! = ${toBn(fact)}।` });
+        trace.push({ stepId: 'stop', edge: 'e-print-stop', cells: ['৭', 'শেষ', '-', toBn(fact), '-'], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+      }
+
+      else if (key === 'sum1toN') {
+        const n = Math.min(50, Math.max(1, Math.trunc(Number(state.inputs.sumN ?? 6))));
+        let sum = 0;
+        trace.push({ stepId: 'start', edge: null, cells: ['১', 'শুরু', '-', '-', '-'], note: 'ধারা যোগফল গণনা শুরু হয়েছে।' });
+        trace.push({ stepId: 'input', edge: 'e-start-input', cells: ['২', `N = ${toBn(n)}`, '-', '-', '-'], note: `ইনপুট N = ${toBn(n)} গৃহীত হয়েছে।` });
+        trace.push({ stepId: 'init', edge: 'e-input-init', cells: ['৩', 'Sum = ০, i = ১', '১', '০', '-'], note: 'প্রারম্ভিক মান Sum = ০ এবং i = ১।' });
+
+        for (let i = 1; i <= n; i++) {
+          trace.push({ stepId: 'cond', edge: i === 1 ? 'e-init-cond' : 'e-calc-cond', branch: 'yes', cells: ['৪', 'শর্ত যাচাই', toBn(i), toBn(sum), 'হ্যাঁ'], note: `i = ${toBn(i)} ≤ ${toBn(n)} (হ্যাঁ)।` });
+          sum += i;
+          trace.push({ stepId: 'calc', edge: 'e-cond-calc', branch: 'yes', cells: ['৫', `Sum = Sum + ${toBn(i)}`, toBn(i + 1), toBn(sum), '-'], note: `নতুন Sum = ${toBn(sum)}, i = ${toBn(i + 1)}।` });
+        }
+
+        trace.push({ stepId: 'cond', edge: 'e-calc-cond', branch: 'no', cells: ['৪', 'লুপ সমাপ্ত', toBn(n + 1), toBn(sum), 'না'], note: `i = ${toBn(n + 1)} > ${toBn(n)}, লুপ শেষ।` });
+        trace.push({ stepId: 'print', edge: 'e-cond-print', branch: 'no', cells: ['৬', 'আউটপুট', '-', toBn(sum), `মোট = ${toBn(sum)}`], note: `১ থেকে ${toBn(n)} পর্যন্ত যোগফল = ${toBn(sum)} (সূত্র: ${toBn((n * (n + 1)) / 2)})।` });
+        trace.push({ stepId: 'stop', edge: 'e-print-stop', cells: ['৭', 'শেষ', '-', toBn(sum), '-'], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+      }
+
+      else if (key === 'oddSqSeries') {
+        const n = Math.min(15, Math.max(1, Math.trunc(Number(state.inputs.oddN ?? 5))));
+        let sum = 0;
+        trace.push({ stepId: 'start', edge: null, cells: ['১', 'শুরু', '-', '-', '-'], note: 'বিজোড় বর্গ ধারা গণনা শুরু হয়েছে।' });
+        trace.push({ stepId: 'input', edge: 'e-start-input', cells: ['২', `N = ${toBn(n)}`, '-', '-', '-'], note: `ইনপুট N = ${toBn(n)} গৃহীত হয়েছে।` });
+        trace.push({ stepId: 'init', edge: 'e-input-init', cells: ['৩', 'Sum = ০, i = ১', '১', '-', '০'], note: 'প্রারম্ভিক মান Sum = ০ এবং i = ১।' });
+
+        let first = true;
+        for (let i = 1; i <= n; i += 2) {
+          trace.push({ stepId: 'cond', edge: first ? 'e-init-cond' : 'e-calc-cond', branch: 'yes', cells: ['৪', 'i ≤ N?', toBn(i), toBn(i * i), toBn(sum)], note: `i = ${toBn(i)} ≤ ${toBn(n)} (হ্যাঁ)।` });
+          first = false;
+          const sq = i * i;
+          sum += sq;
+          trace.push({ stepId: 'calc', edge: 'e-cond-calc', branch: 'yes', cells: ['৫', `Sum += ${toBn(i)}*${toBn(i)}`, toBn(i + 2), toBn(sq), toBn(sum)], note: `${toBn(i)}² = ${toBn(sq)} যোগ হয়ে Sum = ${toBn(sum)}, পরবর্তী i = ${toBn(i + 2)}।` });
+        }
+
+        trace.push({ stepId: 'cond', edge: 'e-calc-cond', branch: 'no', cells: ['৪', 'লুপ সমাপ্ত', '-', '-', toBn(sum)], note: `শর্ত মিথ্যা হওয়ায় লুপ সমাপ্ত।` });
+        trace.push({ stepId: 'print', edge: 'e-cond-print', branch: 'no', cells: ['৬', 'আউটপুট', '-', '-', toBn(sum)], note: `চূড়ান্ত ধারা যোগফল = ${toBn(sum)}।` });
+        trace.push({ stepId: 'stop', edge: 'e-print-stop', cells: ['৭', 'শেষ', '-', '-', toBn(sum)], note: 'প্রোগ্রাম শেষ হয়েছে।' });
+      }
+
+      return trace;
+    }
+
+    // SVG Flowchart rendering for each problem
+    function renderFlowchart(activeStepId, activeEdgeId, activeBranch) {
+      const svg = document.getElementById('flowchart-svg');
+      const key = state.problemKey;
+
+      const nodeStyle = (id) => {
+        const active = id === activeStepId;
+        return {
+          fill: active ? '#F6EFE4' : '#FFFFFF',
+          stroke: active ? '#B5894C' : (id === 'start' || id === 'stop' ? '#3A6B63' : '#5B635E'),
+          strokeWidth: active ? 2.8 : 1.7
+        };
+      };
+
+      const edgeStyle = (id, branch) => {
+        const active = id === activeEdgeId;
+        let stroke = '#8A918C';
+        if (active) {
+          stroke = branch === 'no' ? '#9C5A4A' : '#3A6B63';
+        }
+        return `stroke="${stroke}" stroke-width="${active ? 2.8 : 1.6}" fill="none"`;
+      };
+
+      const oval = (id, cx, cy, w, h, label) => {
+        const s = nodeStyle(id);
+        return `
+          <rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}"
+                class="fc-shape" fill="${s.fill}" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" />
+          <text x="${cx}" y="${cy + 5}" text-anchor="middle" class="fc-label text-[13px] font-semibold fill-[#1F2421]">${label}</text>
+        `;
+      };
+
+      const io = (id, cx, cy, w, h, label) => {
+        const s = nodeStyle(id);
+        const sk = 14;
+        const pts = `${cx - w / 2 + sk},${cy - h / 2} ${cx + w / 2 + sk / 2},${cy - h / 2} ${cx + w / 2 - sk},${cy + h / 2} ${cx - w / 2 - sk / 2},${cy + h / 2}`;
+        return `
+          <polygon points="${pts}" class="fc-shape" fill="${s.fill}" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" />
+          <text x="${cx}" y="${cy + 5}" text-anchor="middle" class="fc-label text-[13px] font-medium fill-[#1F2421]">${label}</text>
+        `;
+      };
+
+      const proc = (id, cx, cy, w, h, label) => {
+        const s = nodeStyle(id);
+        return `
+          <rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="6"
+                class="fc-shape" fill="${s.fill}" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" />
+          <text x="${cx}" y="${cy + 5}" text-anchor="middle" class="fc-label text-[13px] font-medium fill-[#1F2421]">${label}</text>
+        `;
+      };
+
+      const diamond = (id, cx, cy, rx, ry, label) => {
+        const s = nodeStyle(id);
+        const pts = `${cx},${cy - ry} ${cx + rx},${cy} ${cx},${cy + ry} ${cx - rx},${cy}`;
+        return `
+          <polygon points="${pts}" class="fc-shape" fill="${s.fill}" stroke="${s.stroke}" stroke-width="${s.strokeWidth}" />
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" class="fc-label code-font text-[12px] font-semibold fill-[#1F2421]">${label}</text>
+        `;
+      };
+
+      let content = '';
+
+      if (key === 'leap') {
+        svg.setAttribute('viewBox', '0 0 640 620');
+        content = `
+          <path d="M320,62 L320,98" ${edgeStyle('e-start-input')} />
+          <path d="M320,148 L320,182" ${edgeStyle('e-input-d400')} />
+          <path d="M320,256 L320,308" ${edgeStyle('e-d400-d100', 'no')} />
+          <path d="M412,219 L510,219 L510,455" ${edgeStyle('e-d400-leap', 'yes')} />
+          <path d="M320,382 L320,426" ${edgeStyle('e-d100-d4', 'no')} />
+          <path d="M228,345 L125,345 L125,455" ${edgeStyle('e-d100-notleap', 'yes')} />
+          <path d="M320,500 L320,536" ${edgeStyle('e-d4-leap', 'yes')} />
+          <path d="M228,463 L175,463 L175,478 L125,478" ${edgeStyle('e-d4-notleap', 'no')} />
+          <path d="M510,505 L510,565 L385,565" ${edgeStyle('e-leap-stop', 'yes')} />
+          <path d="M125,505 L125,565 L255,565" ${edgeStyle('e-notleap-stop', 'no')} />
+
+          <text x="435" y="210" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="330" y="286" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+          <text x="180" y="336" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="330" y="410" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+          <text x="330" y="524" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="192" y="455" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+
+          ${oval('start', 320, 40, 130, 42, 'শুরু (Start)')}
+          ${io('input', 320, 123, 140, 46, 'ইনপুট Y')}
+          ${diamond('d400', 320, 219, 92, 37, 'Y % 400 == 0')}
+          ${diamond('d100', 320, 345, 92, 37, 'Y % 100 == 0')}
+          ${diamond('d4', 320, 463, 92, 37, 'Y % 4 == 0')}
+          ${io('leap', 510, 480, 145, 46, 'Leap Year')}
+          ${io('notleap', 125, 480, 155, 46, 'Not Leap Year')}
+          ${oval('stop', 320, 565, 130, 42, 'শেষ (Stop)')}
+        `;
+      } else if (key === 'minmax3') {
+        const sym = state.minmaxMode === 'max' ? '>' : '<';
+        const lbl = state.minmaxMode === 'max' ? 'বৃহত্তম' : 'ক্ষুদ্রতম';
+        svg.setAttribute('viewBox', '0 0 640 620');
+        content = `
+          <path d="M320,58 L320,90" ${edgeStyle('e-start-input')} />
+          <path d="M320,136 L320,168" ${edgeStyle('e-input-ab')} />
+          <path d="M225,206 L165,206 L165,280" ${edgeStyle('e-ab-ac', 'yes')} />
+          <path d="M415,206 L475,206 L475,280" ${edgeStyle('e-ab-bc', 'no')} />
+          <path d="M165,356 L110,356 L110,432" ${edgeStyle('e-ac-a', 'yes')} />
+          <path d="M250,318 L320,318 L320,432" ${edgeStyle('e-ac-c', 'no')} />
+          <path d="M475,356 L530,356 L530,432" ${edgeStyle('e-bc-b', 'yes')} />
+          <path d="M390,318 L320,318 L320,432" ${edgeStyle('e-bc-c', 'no')} />
+          <path d="M110,480 L110,565 L255,565" ${edgeStyle('e-a-stop')} />
+          <path d="M320,480 L320,544" ${edgeStyle('e-c-stop')} />
+          <path d="M530,480 L530,565 L385,565" ${edgeStyle('e-b-stop')} />
+
+          <text x="172" y="198" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="454" y="198" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+          <text x="115" y="348" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="275" y="310" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+          <text x="515" y="348" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="342" y="310" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+
+          ${oval('start', 320, 38, 120, 40, 'শুরু')}
+          ${io('input', 320, 113, 175, 44, 'ইনপুট A, B, C')}
+          ${diamond('cmpAB', 320, 206, 95, 38, `A ${sym} B?`)}
+          ${diamond('cmpAC', 165, 318, 85, 38, `A ${sym} C?`)}
+          ${diamond('cmpBC', 475, 318, 85, 38, `B ${sym} C?`)}
+          ${io('outA', 110, 456, 130, 44, `${lbl}: A`)}
+          ${io('outC', 320, 456, 130, 44, `${lbl}: C`)}
+          ${io('outB', 530, 456, 130, 44, `${lbl}: B`)}
+          ${oval('stop', 320, 565, 125, 42, 'শেষ')}
+        `;
+      } else if (key === 'range200') {
+        svg.setAttribute('viewBox', '0 0 640 540');
+        content = `
+          <path d="M320,62 L320,98" ${edgeStyle('e-start-init')} />
+          <path d="M320,144 L320,186" ${edgeStyle('e-init-cond')} />
+          <path d="M320,266 L320,308" ${edgeStyle('e-cond-print', 'yes')} />
+          <path d="M320,354 L320,396" ${edgeStyle('e-print-inc')} />
+          <path d="M235,420 L110,420 L110,226 L225,226" ${edgeStyle('e-inc-cond')} />
+          <path d="M415,226 L530,226 L530,468 L385,468" ${edgeStyle('e-cond-stop', 'no')} />
+
+          <text x="332" y="294" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="438" y="218" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+
+          ${oval('start', 320, 40, 125, 42, 'শুরু')}
+          ${proc('init', 320, 121, 140, 44, 'N = ১')}
+          ${diamond('cond', 320, 226, 95, 40, 'N ≤ ২০০?')}
+          ${io('print', 320, 331, 140, 44, 'প্রিন্ট N')}
+          ${proc('inc', 320, 420, 165, 44, 'N = N + ১')}
+          ${oval('stop', 320, 492, 125, 42, 'শেষ')}
+        `;
+      } else if (key === 'factorial') {
+        svg.setAttribute('viewBox', '0 0 640 580');
+        content = `
+          <path d="M320,58 L320,88" ${edgeStyle('e-start-input')} />
+          <path d="M320,134 L320,164" ${edgeStyle('e-input-init')} />
+          <path d="M320,210 L320,244" ${edgeStyle('e-init-cond')} />
+          <path d="M320,324 L320,362" ${edgeStyle('e-cond-calc', 'yes')} />
+          <path d="M225,390 L110,390 L110,284 L225,284" ${edgeStyle('e-calc-cond')} />
+          <path d="M415,284 L525,284 L525,468 L395,468" ${edgeStyle('e-cond-print', 'no')} />
+          <path d="M320,490 L320,522" ${edgeStyle('e-print-stop')} />
+
+          <text x="332" y="348" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="435" y="276" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+
+          ${oval('start', 320, 38, 125, 40, 'শুরু')}
+          ${io('input', 320, 111, 145, 44, 'ইনপুট N')}
+          ${proc('init', 320, 187, 210, 44, 'Fact = ১, i = ১')}
+          ${diamond('cond', 320, 284, 95, 40, 'i ≤ N?')}
+          ${proc('calc', 320, 390, 225, 50, 'Fact = Fact × i, i++')}
+          ${io('print', 320, 468, 150, 44, 'প্রিন্ট Fact')}
+          ${oval('stop', 320, 544, 125, 42, 'শেষ')}
+        `;
+      } else if (key === 'sum1toN') {
+        svg.setAttribute('viewBox', '0 0 640 580');
+        content = `
+          <path d="M320,58 L320,88" ${edgeStyle('e-start-input')} />
+          <path d="M320,134 L320,164" ${edgeStyle('e-input-init')} />
+          <path d="M320,210 L320,244" ${edgeStyle('e-init-cond')} />
+          <path d="M320,324 L320,362" ${edgeStyle('e-cond-calc', 'yes')} />
+          <path d="M210,390 L105,390 L105,284 L225,284" ${edgeStyle('e-calc-cond')} />
+          <path d="M415,284 L525,284 L525,468 L395,468" ${edgeStyle('e-cond-print', 'no')} />
+          <path d="M320,490 L320,522" ${edgeStyle('e-print-stop')} />
+
+          <text x="332" y="348" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="435" y="276" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+
+          ${oval('start', 320, 38, 125, 40, 'শুরু')}
+          ${io('input', 320, 111, 145, 44, 'ইনপুট N')}
+          ${proc('init', 320, 187, 220, 44, 'Sum = ০, i = ১')}
+          ${diamond('cond', 320, 284, 95, 40, 'i ≤ N?')}
+          ${proc('calc', 320, 390, 255, 50, 'Sum = Sum + i, i = i + ১')}
+          ${io('print', 320, 468, 150, 44, 'প্রিন্ট Sum')}
+          ${oval('stop', 320, 544, 125, 42, 'শেষ')}
+        `;
+      } else if (key === 'oddSqSeries') {
+        svg.setAttribute('viewBox', '0 0 640 580');
+        content = `
+          <path d="M320,58 L320,88" ${edgeStyle('e-start-input')} />
+          <path d="M320,134 L320,164" ${edgeStyle('e-input-init')} />
+          <path d="M320,210 L320,244" ${edgeStyle('e-init-cond')} />
+          <path d="M320,324 L320,362" ${edgeStyle('e-cond-calc', 'yes')} />
+          <path d="M195,390 L95,390 L95,284 L225,284" ${edgeStyle('e-calc-cond')} />
+          <path d="M415,284 L530,284 L530,468 L395,468" ${edgeStyle('e-cond-print', 'no')} />
+          <path d="M320,490 L320,522" ${edgeStyle('e-print-stop')} />
+
+          <text x="332" y="348" class="text-[11px] font-semibold fill-[#3A6B63]">হ্যাঁ</text>
+          <text x="438" y="276" class="text-[11px] font-semibold fill-[#9C5A4A]">না</text>
+
+          ${oval('start', 320, 38, 125, 40, 'শুরু')}
+          ${io('input', 320, 111, 145, 44, 'ইনপুট N')}
+          ${proc('init', 320, 187, 220, 44, 'Sum = ০, i = ১')}
+          ${diamond('cond', 320, 284, 95, 40, 'i ≤ N?')}
+          ${proc('calc', 320, 390, 285, 50, 'Sum += i*i, i = i + ২')}
+          ${io('print', 320, 468, 150, 44, 'প্রিন্ট Sum')}
+          ${oval('stop', 320, 544, 125, 42, 'শেষ')}
+        `;
+      }
+
+      svg.innerHTML = content;
+    }
+
+    // Render Inputs UI for active problem
+    function renderInputs() {
+      const container = document.getElementById('inputs-container');
+      const cfg = PROBLEMS[state.problemKey];
+      container.className = `mb-4 grid grid-cols-1 gap-3 ${cfg.inputs.length > 1 ? 'sm:grid-cols-3' : 'sm:grid-cols-1 max-w-xs'}`;
+
+      container.innerHTML = cfg.inputs.map((inp) => `
+        <label class="block">
+          <span class="mb-1 block text-xs font-semibold text-slateMuted">${inp.label}</span>
+          <input
+            type="${inp.type}"
+            data-input-id="${inp.id}"
+            value="${state.inputs[inp.id]}"
+            ${inp.min !== undefined ? `min="${inp.min}"` : ''}
+            ${inp.max !== undefined ? `max="${inp.max}"` : ''}
+            class="code-font w-full rounded-lg border border-borderSubtle bg-stoneBg px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-paper focus:outline-none"
+          />
+        </label>
+      `).join('');
+
+      container.querySelectorAll('input').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          const id = e.target.dataset.inputId;
+          const val = Number(e.target.value);
+          state.inputs[id] = Number.isFinite(val) ? val : 0;
+          stopPlayback();
+          rebuildAndRender(0);
+        });
+      });
+    }
+
+    // Render Algorithm Steps List
+    function renderStepsList(activeStepId) {
+      const cfg = getProblemConfig();
+      const list = document.getElementById('algorithm-steps-list');
+      list.innerHTML = cfg.steps.map((s, idx) => {
+        const isActive = s.id === activeStepId;
+        return `
+          <li>
+            <button
+              type="button"
+              data-step-idx="${idx}"
+              class="fluid-body min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-left transition ${
+                isActive
+                  ? 'border-amberMute bg-amberSoft font-semibold text-charcoal'
+                  : 'border-borderSubtle bg-stoneBg/60 text-slateMuted hover:bg-stoneBg hover:text-charcoal'
+              }"
+            >
+              ${s.text}
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      list.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopPlayback();
+          const stepId = cfg.steps[Number(btn.dataset.stepIdx)].id;
+          const foundIdx = state.trace.findIndex((t) => t.stepId === stepId);
+          state.stepIndex = foundIdx >= 0 ? foundIdx : 0;
+          renderExecutionState();
+        });
+      });
+    }
+
+    // Render Dry-Run Trace Table
+    function renderTraceTable() {
+      const cfg = getProblemConfig();
+      const thead = document.getElementById('trace-thead');
+      const tbody = document.getElementById('trace-tbody');
+
+      thead.innerHTML = `<tr>${cfg.traceColumns.map((c) => `<th class="px-3 py-2">${c}</th>`).join('')}</tr>`;
+      tbody.innerHTML = state.trace.map((row, idx) => {
+        const active = idx === state.stepIndex;
+        return `
+          <tr data-row-idx="${idx}" class="cursor-pointer transition ${active ? 'bg-amberSoft font-medium text-charcoal' : 'hover:bg-stoneBg/70 text-slateMuted'}">
+            ${row.cells.map((cell, cIdx) => `<td class="px-3 py-2 ${cIdx === 0 ? 'code-font text-xs' : 'text-xs sm:text-sm'}">${cell}</td>`).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          stopPlayback();
+          state.stepIndex = Number(tr.dataset.rowIdx);
+          renderExecutionState();
+        });
+      });
+    }
+
+    // Render Explanations, Analogy, Edge Cases, Quiz
+    function renderKnowledgeSection() {
+      const cfg = getProblemConfig();
+      const expWrap = document.getElementById('detailed-explanations');
+      expWrap.innerHTML = cfg.explanations.map((e) => `
+        <div class="rounded-lg border border-borderSubtle bg-stoneBg/60 p-3.5">
+          <div class="text-xs font-bold text-sage">${e.step}</div>
+          <p class="mt-1 text-sm leading-relaxed text-charcoal">${e.body}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('analogy-title').textContent = cfg.analogy.title;
+      document.getElementById('analogy-text').textContent = cfg.analogy.text;
+
+      document.getElementById('edge-cases-list').innerHTML = cfg.edgeCases.map((ec) => `<li>${ec}</li>`).join('');
+
+      // Quiz
+      const q = cfg.quiz;
+      document.getElementById('quiz-question').textContent = q.q;
+      const optionsWrap = document.getElementById('quiz-options');
+      const feedback = document.getElementById('quiz-feedback');
+      const status = document.getElementById('quiz-status');
+      const chosen = state.quizAnswered[state.problemKey];
+
+      optionsWrap.innerHTML = q.options.map((opt, idx) => {
+        let cls = 'border-borderSubtle bg-paper text-charcoal hover:border-sage';
+        if (chosen !== undefined) {
+          if (idx === q.correct) cls = 'border-sage bg-sageSoft text-sage font-semibold';
+          else if (idx === chosen) cls = 'border-terra bg-terraSoft text-terra font-semibold';
+        }
+        return `
+          <button type="button" data-q-idx="${idx}" class="fluid-body min-h-[44px] rounded-lg border px-3.5 py-2.5 text-left transition ${cls}">
+            ${opt}
+          </button>
+        `;
+      }).join('');
+
+      if (chosen !== undefined) {
+        const right = chosen === q.correct;
+        feedback.className = `mt-3 rounded-lg border p-3 text-sm ${right ? 'border-sage/30 bg-sageSoft text-sage' : 'border-terra/30 bg-terraSoft text-terra'}`;
+        feedback.textContent = (right ? 'সঠিক উত্তর! ' : 'ভুল উত্তর। ') + q.explain;
+        feedback.classList.remove('hidden');
+        status.textContent = right ? 'উত্তর সঠিক' : 'আবার চেষ্টা করুন';
+      } else {
+        feedback.classList.add('hidden');
+        status.textContent = '';
+      }
+
+      optionsWrap.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.quizAnswered[state.problemKey] = Number(btn.dataset.qIdx);
+          renderKnowledgeSection();
+        });
+      });
+    }
+
+    // Compute final result summary pill
+    function computeSummaryPill() {
+      const key = state.problemKey;
+      if (key === 'leap') {
+        const y = Math.trunc(Number(state.inputs.year ?? 2000));
+        const ok = (y % 400 === 0) || (y % 100 !== 0 && y % 4 === 0);
+        return ok ? `${toBn(y)} → Leap Year` : `${toBn(y)} → Not Leap Year`;
+      }
+      if (key === 'minmax3') {
+        const a = Number(state.inputs.a ?? 0);
+        const b = Number(state.inputs.b ?? 0);
+        const c = Number(state.inputs.c ?? 0);
+        const val = state.minmaxMode === 'max' ? Math.max(a, b, c) : Math.min(a, b, c);
+        return `${state.minmaxMode === 'max' ? 'বৃহত্তম' : 'ক্ষুদ্রতম'}: ${toBn(val)}`;
+      }
+      if (key === 'range200') {
+        const lim = Math.min(200, Math.max(1, Number(state.inputs.limit ?? 200)));
+        return `১ থেকে ${toBn(lim)}`;
+      }
+      if (key === 'factorial') {
+        const n = Math.min(12, Math.max(0, Math.trunc(Number(state.inputs.n ?? 5))));
+        let f = 1;
+        for (let i = 2; i <= n; i++) f *= i;
+        return `${toBn(n)}! = ${toBn(f)}`;
+      }
+      if (key === 'sum1toN') {
+        const n = Math.min(50, Math.max(1, Math.trunc(Number(state.inputs.sumN ?? 6))));
+        const s = (n * (n + 1)) / 2;
+        return `Sum = ${toBn(s)}`;
+      }
+      const n = Math.min(15, Math.max(1, Math.trunc(Number(state.inputs.oddN ?? 5))));
+      let s = 0;
+      for (let i = 1; i <= n; i += 2) s += i * i;
+      return `Sum = ${toBn(s)}`;
+    }
+
+    function renderExecutionState() {
+      const current = state.trace[state.stepIndex] || state.trace[0];
+      document.getElementById('step-counter').textContent = `${toBn(state.stepIndex + 1)} / ${toBn(state.trace.length)}`;
+      document.getElementById('current-step-text').textContent = current ? current.note : '';
+      document.getElementById('final-result-pill').textContent = computeSummaryPill();
+
+      renderStepsList(current?.stepId);
+      renderTraceTable();
+      renderFlowchart(current?.stepId, current?.edge, current?.branch);
+    }
+
+    function stopPlayback() {
+      state.isPlaying = false;
+      document.getElementById('play-label').textContent = 'চালান (Play)';
+      const mobileLbl = document.getElementById('mobile-play-label');
+      if (mobileLbl) mobileLbl.textContent = 'চালান';
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function togglePlayback() {
+      if (state.isPlaying) {
+        stopPlayback();
+        return;
+      }
+      state.isPlaying = true;
+      document.getElementById('play-label').textContent = 'বিরতি (Pause)';
+      const mobileLbl = document.getElementById('mobile-play-label');
+      if (mobileLbl) mobileLbl.textContent = 'বিরতি';
+      if (state.stepIndex >= state.trace.length - 1) state.stepIndex = 0;
+
+      state.timerId = setInterval(() => {
+        if (state.stepIndex < state.trace.length - 1) {
+          state.stepIndex += 1;
+          renderExecutionState();
+        } else {
+          stopPlayback();
+        }
+      }, 900);
+    }
+
+    function setFlowchartZoom(nextZoom) {
+      state.fcZoom = Math.min(160, Math.max(85, nextZoom));
+      const frame = document.getElementById('flowchart-zoom-frame');
+      const label = document.getElementById('fc-zoom-label');
+      if (frame) frame.style.width = `${state.fcZoom}%`;
+      if (label) label.textContent = `${toBn(state.fcZoom)}%`;
+    }
+
+    function rebuildAndRender(stepIdx = 0) {
+      const cfg = PROBLEMS[state.problemKey];
+      document.getElementById('problem-badge').textContent = cfg.badge;
+      document.getElementById('problem-title').textContent = cfg.title;
+      document.getElementById('problem-summary').textContent = cfg.summary;
+
+      // Tabs active state
+      document.querySelectorAll('.problem-tab').forEach((tab) => {
+        const active = tab.dataset.problem === state.problemKey;
+        tab.className = `problem-tab shrink-0 rounded-t-lg border border-b-0 px-4 py-2.5 text-sm font-semibold transition ${
+          active
+            ? 'border-borderSubtle bg-stoneBg text-sage'
+            : 'border-transparent bg-transparent text-slateMuted hover:text-charcoal'
+        }`;
+      });
+
+      // Min/Max toggle
+      const mmWrap = document.getElementById('minmax-toggle-wrap');
+      mmWrap.classList.toggle('hidden', state.problemKey !== 'minmax3');
+      mmWrap.classList.toggle('flex', state.problemKey === 'minmax3');
+
+      const maxBtn = document.getElementById('mode-max-btn');
+      const minBtn = document.getElementById('mode-min-btn');
+      maxBtn.className = `rounded-md px-3.5 py-1.5 text-sm font-semibold transition ${
+        state.minmaxMode === 'max' ? 'bg-sage text-white' : 'text-slateMuted hover:text-charcoal'
+      }`;
+      minBtn.className = `rounded-md px-3.5 py-1.5 text-sm font-semibold transition ${
+        state.minmaxMode === 'min' ? 'bg-sage text-white' : 'text-slateMuted hover:text-charcoal'
+      }`;
+
+      // 1-200 toggle
+      document.getElementById('range-toggle-wrap').classList.toggle('hidden', state.problemKey !== 'range200');
+      document.getElementById('range-toggle-wrap').classList.toggle('flex', state.problemKey === 'range200');
+
+      state.trace = buildTrace();
+      state.stepIndex = Math.min(stepIdx, Math.max(0, state.trace.length - 1));
+      renderExecutionState();
+      renderKnowledgeSection();
+    }
+
+    // Wire events
+    document.querySelectorAll('.problem-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        stopPlayback();
+        state.problemKey = tab.dataset.problem;
+        renderInputs();
+        rebuildAndRender(0);
+      });
+    });
+
+    document.getElementById('mode-max-btn').addEventListener('click', () => {
+      stopPlayback();
+      state.minmaxMode = 'max';
+      rebuildAndRender(0);
+    });
+
+    document.getElementById('mode-min-btn').addEventListener('click', () => {
+      stopPlayback();
+      state.minmaxMode = 'min';
+      rebuildAndRender(0);
+    });
+
+    document.getElementById('toggle-all-200-btn').addEventListener('click', (e) => {
+      stopPlayback();
+      state.showAll200 = !state.showAll200;
+      e.target.textContent = state.showAll200 ? 'সংক্ষিপ্ত দেখান' : 'সব ১–২০০ দেখান';
+      rebuildAndRender(0);
+    });
+
+    document.getElementById('play-btn').addEventListener('click', togglePlayback);
+    document.getElementById('step-btn').addEventListener('click', () => {
+      stopPlayback();
+      if (state.stepIndex < state.trace.length - 1) state.stepIndex += 1;
+      renderExecutionState();
+    });
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      stopPlayback();
+      state.stepIndex = 0;
+      renderExecutionState();
+    });
+
+    // Sticky mobile playback controls
+    document.getElementById('mobile-play-btn').addEventListener('click', togglePlayback);
+    document.getElementById('mobile-step-btn').addEventListener('click', () => {
+      stopPlayback();
+      if (state.stepIndex < state.trace.length - 1) state.stepIndex += 1;
+      renderExecutionState();
+    });
+    document.getElementById('mobile-reset-btn').addEventListener('click', () => {
+      stopPlayback();
+      state.stepIndex = 0;
+      renderExecutionState();
+    });
+
+    // Flowchart zoom controls
+    document.getElementById('fc-zoom-in').addEventListener('click', () => setFlowchartZoom(state.fcZoom + 15));
+    document.getElementById('fc-zoom-out').addEventListener('click', () => setFlowchartZoom(state.fcZoom - 15));
+    document.getElementById('fc-zoom-reset').addEventListener('click', () => setFlowchartZoom(100));
+
+    // Initial boot
+    renderInputs();
+    rebuildAndRender(0);
+    setFlowchartZoom(100);
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>অ্যালগরিদম ও ফ্লোচার্ট ল্যাব — বাংলা ইন্টারেক্টিভ পাঠ</title>
+    <meta
+      name="description"
+      content="বাংলায় ধাপে ধাপে অ্যালগরিদম, ফ্লোচার্ট, ড্রাই-রান ট্রেস এবং ইন্টারেক্টিভ ভিজ্যুয়াল ল্যাব।"
+    />
+    <meta property="og:title" content="অ্যালগরিদম ও ফ্লোচার্ট ল্যাব" />
+    <meta
+      property="og:description"
+      content="মুখস্থ নয়, যুক্তিতে বুঝুন — ধাপে ধাপে অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই-রান ল্যাব।"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Anek Bangla, Noto Serif Bengali, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('algo-lab-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

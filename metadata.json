@@ -1,0 +1,6 @@
+{
+  "name": "অ্যালগরিদম ও ফ্লোচার্ট ল্যাব",
+  "description": "বাংলায় ধাপে ধাপে অ্যালগরিদম, ফ্লোচার্ট, ড্রাই-রান ট্রেস এবং ইন্টারেক্টিভ ভিজ্যুয়াল ল্যাব।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
