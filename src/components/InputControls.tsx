@@ -45,7 +45,11 @@ export function InputControls({
       {/* Dynamic Input Fields */}
       <div
         className={`mb-4 grid gap-2.5 sm:gap-3 ${
-          problem.inputs.length > 1 ? 'grid-cols-3' : 'grid-cols-1 max-w-xs'
+          problem.inputs.length === 1
+            ? 'grid-cols-1 max-w-xs'
+            : problem.inputs.length === 2
+              ? 'grid-cols-2 max-w-md'
+              : 'grid-cols-3'
         }`}
       >
         {problem.inputs.map((inp) => (

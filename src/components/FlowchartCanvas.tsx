@@ -432,7 +432,7 @@ export function FlowchartCanvas({
         {renderOval('stop', 320, 546, 136, 44, 'শেষ')}
       </>
     );
-  } else {
+  } else if (problemKey === 'oddSqSeries') {
     viewBox = '0 0 640 590';
     content = (
       <>
@@ -454,6 +454,34 @@ export function FlowchartCanvas({
         {renderProc('calc', 320, 390, 288, 52, 'Sum += i*i, i = i + ২')}
         {renderIO('print', 320, 470, 156, 46, 'প্রিন্ট Sum')}
         {renderOval('stop', 320, 546, 136, 44, 'শেষ')}
+      </>
+    );
+  } else {
+    viewBox = '0 0 640 718';
+    content = (
+      <>
+        {renderEdge('e-start-input', 'M320,59 L320,86')}
+        {renderEdge('e-input-save', 'M320,131 L320,158')}
+        {renderEdge('e-save-cond', 'M320,203 L320,234')}
+        {renderEdge('e-cond-rem', 'M320,316 L320,352', 'yes')}
+        {renderEdge('e-rem-swap', 'M320,399 L320,428')}
+        {renderEdge('e-swap-cond', 'M217,452 L84,452 L84,276 L224,276')}
+        {renderEdge('e-cond-calc', 'M414,276 L536,276 L536,538 L460,538', 'no')}
+        {renderEdge('e-calc-print', 'M320,561 L320,588')}
+        {renderEdge('e-print-stop', 'M320,634 L320,658')}
+
+        {branchLabel(354, 333, 'yes', 'হ্যাঁ ✓')}
+        {branchLabel(474, 260, 'no', 'না ✕')}
+
+        {renderOval('start', 320, 38, 132, 42, 'শুরু')}
+        {renderIO('input', 320, 109, 164, 44, 'ইনপুট A, B')}
+        {renderProc('save', 320, 181, 206, 44, 'X = A, Y = B')}
+        {renderDiamond('cond', 320, 276, 94, 40, 'B ≠ 0?')}
+        {renderProc('rem', 320, 376, 178, 46, 'R = A % B')}
+        {renderProc('swap', 320, 452, 206, 46, 'A = B, B = R')}
+        {renderProc('calc', 320, 538, 276, 46, 'GCD = A, LCM = (X×Y)/GCD')}
+        {renderIO('print', 320, 612, 192, 44, 'প্রিন্ট GCD, LCM')}
+        {renderOval('stop', 320, 680, 132, 40, 'শেষ')}
       </>
     );
   }

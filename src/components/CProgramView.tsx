@@ -207,7 +207,7 @@ export function CProgramView({ problemKey, program }: CProgramViewProps) {
           {/* Code Lines Scroll Container */}
           <div
             ref={codeContainerRef}
-            className="max-h-[460px] overflow-x-auto overflow-y-auto bg-[var(--code-bg)] py-2.5 overscroll-contain touch-pan-x touch-pan-y lg:max-h-[560px]"
+            className="no-scrollbar max-h-[460px] overflow-x-auto overflow-y-auto bg-[var(--code-bg)] py-2.5 overscroll-contain touch-pan-x touch-pan-y lg:max-h-[560px]"
             role="region"
             aria-label="C প্রোগ্রাম কোড প্যানেল"
           >
@@ -310,7 +310,7 @@ export function CProgramView({ problemKey, program }: CProgramViewProps) {
               <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-[var(--text-muted)]">
                 <span>নির্বাচিত লাইন (লাইন নম্বর {toBn(safeLineIndex + 1)})</span>
               </div>
-              <div className="overflow-x-auto rounded-lg border border-[var(--code-active-border)] bg-[var(--code-bg)] px-3.5 py-2.5">
+              <div className="no-scrollbar overflow-x-auto rounded-lg border border-[var(--code-active-border)] bg-[var(--code-bg)] px-3.5 py-2.5">
                 <code className="code-font whitespace-pre text-[12.5px] leading-relaxed sm:text-[13.5px]">
                   {highlightCLine(activeLine.code.trim())}
                 </code>

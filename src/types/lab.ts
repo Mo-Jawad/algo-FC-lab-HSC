@@ -4,13 +4,24 @@ export type ProblemKey =
   | 'range200'
   | 'factorial'
   | 'sum1toN'
-  | 'oddSqSeries';
+  | 'oddSqSeries'
+  | 'gcdLcm';
 
 export type MinMaxMode = 'max' | 'min';
 
 export type ThemeMode = 'light' | 'dark';
 
-export type InputFieldId = 'year' | 'a' | 'b' | 'c' | 'limit' | 'n' | 'sumN' | 'oddN';
+export type InputFieldId =
+  | 'year'
+  | 'a'
+  | 'b'
+  | 'c'
+  | 'limit'
+  | 'n'
+  | 'sumN'
+  | 'oddN'
+  | 'gcdA'
+  | 'gcdB';
 
 export type LabInputs = Record<InputFieldId, number>;
 

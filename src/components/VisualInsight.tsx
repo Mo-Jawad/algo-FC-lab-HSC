@@ -34,6 +34,9 @@ export function VisualInsight({
       {problemKey === 'factorial' && <FactorialVisual n={inputs.n} />}
       {problemKey === 'sum1toN' && <SumStaircaseVisual n={inputs.sumN} />}
       {problemKey === 'oddSqSeries' && <OddSquaresVisual n={inputs.oddN} />}
+      {problemKey === 'gcdLcm' && (
+        <GcdLcmVisual a={inputs.gcdA} b={inputs.gcdB} activeStepId={activeStepId} />
+      )}
     </section>
   );
 }
@@ -301,6 +304,134 @@ function OddSquaresVisual({ n }: { n: number }) {
         <span className="code-font rounded-lg border border-[var(--accent-primary)] bg-[var(--accent-primary-soft)] px-3 py-1.5 text-sm font-bold text-[var(--accent-primary-text)]">
           {toBn(total)}
         </span>
+      </div>
+    </div>
+  );
+}
+
+function getCommonDivisors(x: number, y: number): number[] {
+  const limit = Math.min(x, y);
+  if (limit <= 0 || limit > 500) return [];
+  const divs: number[] = [];
+  for (let i = 1; i <= limit; i++) {
+    if (x % i === 0 && y % i === 0) divs.push(i);
+  }
+  return divs;
+}
+
+function GcdLcmVisual({
+  a,
+  b,
+  activeStepId,
+}: {
+  a: number;
+  b: number;
+  activeStepId?: string;
+}) {
+  const origA = Math.trunc(Number(a ?? 18));
+  const origB = Math.trunc(Number(b ?? 12));
+
+  if (origA <= 0 || origB <= 0) {
+    return (
+      <div className="rounded-lg border border-[var(--accent-no-border)] bg-[var(--accent-no-soft)] px-3.5 py-3 text-xs font-medium text-[var(--accent-no-text)] sm:text-sm">
+        গ.সা.গু ও ল.সা.গু হিসাব করতে দুটি ধনাত্মক পূর্ণসংখ্যা (১ বা তার বেশি) দিন।
+      </div>
+    );
+  }
+
+  const steps: Array<{ curA: number; curB: number; r: number }> = [];
+  let curA = origA;
+  let curB = origB;
+  let guard = 0;
+  while (curB !== 0 && guard < 12) {
+    steps.push({ curA, curB, r: curA % curB });
+    const nextB = curA % curB;
+    curA = curB;
+    curB = nextB;
+    guard++;
+  }
+
+  // Ensure exact GCD even if display chain capped at 12 steps
+  while (curB !== 0) {
+    const nextB = curA % curB;
+    curA = curB;
+    curB = nextB;
+  }
+
+  const gcd = curA;
+  const lcm = Math.trunc((origA * origB) / gcd);
+  const commonDivs = getCommonDivisors(origA, origB);
+  const isResultStep = activeStepId === 'calc' || activeStepId === 'print' || activeStepId === 'stop';
+
+  return (
+    <div className="space-y-3">
+      {/* Euclidean Remainder Chain */}
+      <div className="flex flex-wrap items-center gap-2">
+        {steps.map((s, idx) => (
+          <div key={`${s.curA}-${s.curB}-${idx}`} className="flex items-center gap-2">
+            <div className="rounded-lg border border-[var(--border-color)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs tabular-nums sm:text-sm">
+              <span className="code-font font-semibold text-[var(--text-primary)]">
+                {toBn(s.curA)} % {toBn(s.curB)} ={' '}
+              </span>
+              <span
+                className={`code-font font-bold ${
+                  s.r === 0 ? 'text-[var(--accent-primary-text)]' : 'text-[var(--accent-active-text)]'
+                }`}
+              >
+                {toBn(s.r)}
+              </span>
+            </div>
+            {idx < steps.length - 1 && (
+              <span className="text-xs font-bold text-[var(--text-muted)]" aria-hidden="true">
+                →
+              </span>
+            )}
+          </div>
+        ))}
+        {guard >= 12 && steps.length === 12 && steps[11].r !== 0 && (
+          <span className="text-xs font-medium text-[var(--text-muted)]">…</span>
+        )}
+      </div>
+
+      {/* Summary Cards: GCD & LCM Formula */}
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div
+          className={`rounded-lg border p-2.5 sm:p-3 transition ${
+            isResultStep
+              ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
+              : 'border-[var(--border-color)] bg-[var(--bg-subtle)]'
+          }`}
+        >
+          <span className="text-xs font-medium text-[var(--text-secondary)]">
+            গ.সা.গু (GCD — সবচেয়ে বড় সাধারণ ভাজক)
+          </span>
+          <p className="mt-0.5 text-base font-bold text-[var(--accent-primary-text)] tabular-nums">
+            {toBn(gcd)}
+          </p>
+          {commonDivs.length > 0 && commonDivs.length <= 12 && (
+            <p className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
+              সাধারণ ভাজক: {commonDivs.map(toBn).join(', ')}
+            </p>
+          )}
+        </div>
+
+        <div
+          className={`rounded-lg border p-2.5 sm:p-3 transition ${
+            isResultStep
+              ? 'border-[var(--accent-active-border)] bg-[var(--accent-active-soft)]'
+              : 'border-[var(--border-color)] bg-[var(--bg-subtle)]'
+          }`}
+        >
+          <span className="text-xs font-medium text-[var(--text-secondary)]">
+            ল.সা.গু (LCM = X × Y ÷ GCD)
+          </span>
+          <p className="mt-0.5 text-base font-bold text-[var(--text-primary)] tabular-nums">
+            {toBn(lcm)}
+          </p>
+          <p className="code-font mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
+            ({toBn(origA)} × {toBn(origB)}) ÷ {toBn(gcd)} = {toBn(lcm)}
+          </p>
+        </div>
       </div>
     </div>
   );

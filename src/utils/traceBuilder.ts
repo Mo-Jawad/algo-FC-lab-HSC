@@ -392,7 +392,7 @@ export function buildTrace(
       cells: ['৭', 'শেষ', '-', toBn(sum), '-'],
       note: 'প্রোগ্রাম শেষ হয়েছে।',
     });
-  } else {
+  } else if (key === 'oddSqSeries') {
     const n = Math.min(15, Math.max(1, Math.trunc(Number(inputs.oddN ?? 5))));
     let sum = 0;
     trace.push({
@@ -455,6 +455,122 @@ export function buildTrace(
       cells: ['৭', 'শেষ', '-', '-', toBn(sum)],
       note: 'প্রোগ্রাম শেষ হয়েছে।',
     });
+  } else {
+    const rawA = Math.trunc(Number(inputs.gcdA ?? 18));
+    const rawB = Math.trunc(Number(inputs.gcdB ?? 12));
+
+    trace.push({
+      stepId: 'start',
+      edge: null,
+      cells: ['১', 'শুরু', '-', '-', '-', '-'],
+      note: 'ইউক্লিডীয় পদ্ধতিতে গ.সা.গু ও ল.সা.গু নির্ণয় শুরু হয়েছে।',
+    });
+    trace.push({
+      stepId: 'input',
+      edge: 'e-start-input',
+      cells: ['২', 'ইনপুট A, B', toBn(rawA), toBn(rawB), '-', 'ইনপুট গৃহীত'],
+      note: `ইনপুট নেওয়া হয়েছে: A = ${toBn(rawA)}, B = ${toBn(rawB)}।`,
+    });
+
+    if (rawA <= 0 || rawB <= 0) {
+      trace.push({
+        stepId: 'stop',
+        edge: 'e-input-save',
+        cells: ['—', 'অবৈধ ইনপুট', toBn(rawA), toBn(rawB), '-', 'ধনাত্মক সংখ্যা দিন'],
+        note: 'গ.সা.গু ও ল.সা.গু নির্ণয়ে দুটি ধনাত্মক পূর্ণসংখ্যা (> ০) প্রয়োজন।',
+      });
+      return trace;
+    }
+
+    const origX = rawA;
+    const origY = rawB;
+    let a = rawA;
+    let b = rawB;
+
+    trace.push({
+      stepId: 'save',
+      edge: 'e-input-save',
+      cells: ['৩', 'X = A, Y = B', toBn(a), toBn(b), '-', `X=${toBn(origX)}, Y=${toBn(origY)}`],
+      note: `মূল মান সংরক্ষিত: X = ${toBn(origX)}, Y = ${toBn(origY)} (শেষে ল.সা.গু বের করতে লাগবে)।`,
+    });
+
+    let first = true;
+    let guard = 0;
+    while (b !== 0 && guard < 120) {
+      guard++;
+      trace.push({
+        stepId: 'cond',
+        edge: first ? 'e-save-cond' : 'e-swap-cond',
+        branch: 'yes',
+        cells: ['৪', 'B ≠ 0?', toBn(a), toBn(b), '-', 'হ্যাঁ (লুপ চলবে)'],
+        note: `B = ${toBn(b)} শূন্য নয়, তাই ভাগশেষ নির্ণয় করা হবে।`,
+      });
+      first = false;
+
+      const r = a % b;
+      trace.push({
+        stepId: 'rem',
+        edge: 'e-cond-rem',
+        branch: 'yes',
+        cells: ['৫', 'R = A % B', toBn(a), toBn(b), toBn(r), `${toBn(a)} % ${toBn(b)} = ${toBn(r)}`],
+        note: `${toBn(a)}-কে ${toBn(b)} দিয়ে ভাগ করে ভাগশেষ R = ${toBn(r)} পাওয়া গেল।`,
+      });
+
+      const prevB = b;
+      a = b;
+      b = r;
+      trace.push({
+        stepId: 'swap',
+        edge: 'e-rem-swap',
+        cells: ['৬', 'A = B, B = R', toBn(a), toBn(b), toBn(r), `নতুন A=${toBn(prevB)}, B=${toBn(r)}`],
+        note: `মান অদলবদল: নতুন A = ${toBn(a)} এবং নতুন B = ${toBn(b)}।`,
+      });
+    }
+
+    trace.push({
+      stepId: 'cond',
+      edge: first ? 'e-save-cond' : 'e-swap-cond',
+      branch: 'no',
+      cells: ['৪', 'B ≠ 0?', toBn(a), toBn(b), '-', 'না (লুপ শেষ)'],
+      note: `B = ০ হয়ে গেছে! তাই লুপ থামবে এবং বর্তমান A = ${toBn(a)}-ই হবে গ.সা.গু।`,
+    });
+
+    const gcd = a;
+    const lcm = Math.trunc((origX * origY) / gcd);
+
+    trace.push({
+      stepId: 'calc',
+      edge: 'e-cond-calc',
+      branch: 'no',
+      cells: [
+        '৭',
+        'GCD, LCM হিসাব',
+        toBn(a),
+        '০',
+        '-',
+        `GCD=${toBn(gcd)}, LCM=${toBn(lcm)}`,
+      ],
+      note: `GCD = ${toBn(gcd)}; LCM = (${toBn(origX)} × ${toBn(origY)}) ÷ ${toBn(gcd)} = ${toBn(lcm)}।`,
+    });
+    trace.push({
+      stepId: 'print',
+      edge: 'e-calc-print',
+      cells: [
+        '৮',
+        'ফলাফল প্রদর্শন',
+        '-',
+        '-',
+        '-',
+        `গ.সা.গু=${toBn(gcd)}, ল.সা.গু=${toBn(lcm)}`,
+      ],
+      note: `চূড়ান্ত উত্তর: গ.সা.গু (GCD) = ${toBn(gcd)} এবং ল.সা.গু (LCM) = ${toBn(lcm)}।`,
+    });
+    trace.push({
+      stepId: 'stop',
+      edge: 'e-print-stop',
+      cells: ['৯', 'শেষ', '-', '-', '-', 'সম্পন্ন'],
+      note: 'প্রোগ্রাম সফলভাবে শেষ হয়েছে।',
+    });
   }
 
   return trace;
@@ -492,8 +608,25 @@ export function computeSummaryResult(
     const s = (n * (n + 1)) / 2;
     return `Sum = ${toBn(s)}`;
   }
-  const n = Math.min(15, Math.max(1, Math.trunc(Number(inputs.oddN ?? 5))));
-  let s = 0;
-  for (let i = 1; i <= n; i += 2) s += i * i;
-  return `Sum = ${toBn(s)}`;
+  if (key === 'oddSqSeries') {
+    const n = Math.min(15, Math.max(1, Math.trunc(Number(inputs.oddN ?? 5))));
+    let s = 0;
+    for (let i = 1; i <= n; i += 2) s += i * i;
+    return `Sum = ${toBn(s)}`;
+  }
+  const origA = Math.trunc(Number(inputs.gcdA ?? 18));
+  const origB = Math.trunc(Number(inputs.gcdB ?? 12));
+  if (origA <= 0 || origB <= 0) {
+    return 'ধনাত্মক সংখ্যা দিন';
+  }
+  let a = origA;
+  let b = origB;
+  while (b !== 0) {
+    const r = a % b;
+    a = b;
+    b = r;
+  }
+  const gcd = a;
+  const lcm = Math.trunc((origA * origB) / gcd);
+  return `গ.সা.গু = ${toBn(gcd)}, ল.সা.গু = ${toBn(lcm)}`;
 }
