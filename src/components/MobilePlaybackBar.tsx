@@ -21,8 +21,8 @@ export function MobilePlaybackBar({
   onReset,
 }: MobilePlaybackBarProps) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95  px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-      <div className="mx-auto my-1 flex max-w-xl items-center gap-2">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-color)] bg-[var(--bg-surface)]/95 px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      <div className="mx-auto flex max-w-xl items-center gap-2">
         <button
           type="button"
           onClick={onTogglePlay}
